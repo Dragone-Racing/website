@@ -1,6 +1,6 @@
 /* FOOTER */
 footer{border-top:1px solid var(--line);padding-top:clamp(3.5rem,6vw,5.5rem);overflow:hidden}
-.fcol h4{margin:0 0 1.2rem;font:500 .7rem 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.fcol h3{margin:0 0 1.2rem;font:500 .7rem 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 .fcol li+li{margin-top:.7rem}
 .fcol a{display:inline-flex;align-items:center;gap:.55rem;font-size:.98rem;transition:color .2s}
 .fcol a:hover{color:var(--lime)}
@@ -16,7 +16,7 @@ footer:has(.flime:not([hidden])){background:var(--lime);border-top:0}
 .fl-word{font-weight:900;font-stretch:125%;font-size:clamp(1.4rem,7.5vw,7.2rem);line-height:.85;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;text-align:center}
 .fl-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:2.5rem;margin-top:clamp(2.5rem,5vw,4rem);padding-top:2rem;border-top:2px solid #050605}
 .fl-claim{font-weight:800;font-stretch:112%;font-size:clamp(1.1rem,1.6vw,1.4rem);line-height:1.25;text-transform:uppercase;max-width:22rem}
-.flime .fcol h4{color:rgba(5,6,5,.6)}
+.flime .fcol h3{color:rgba(5,6,5,.6)}
 .flime .fcol a:hover{color:#050605;text-decoration:underline;text-underline-offset:4px}
 .flime .fbar{border-top:1px solid rgba(5,6,5,.25);color:rgba(5,6,5,.7)}
 .flime .fbar a:hover{color:#050605}

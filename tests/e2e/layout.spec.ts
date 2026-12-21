@@ -73,3 +73,12 @@ test('the build references no external image or font host', () => {
   walk('dist');
   expect(offenders).toEqual([]);
 });
+
+test('headings never skip a level', async ({ page }) => {
+  await page.goto('/');
+  const skips = await page.evaluate(() => {
+    const levels = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].map((h) => Number(h.tagName[1]));
+    return levels.flatMap((level, i) => (i > 0 && level > levels[i - 1] + 1 ? [`h${levels[i - 1]} → h${level}`] : []));
+  });
+  expect(skips).toEqual([]);
+});
