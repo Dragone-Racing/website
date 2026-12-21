@@ -23,7 +23,7 @@ Sezioni del pannello:
 
 Dopo il salvataggio il sito si aggiorna in circa 3 minuti. Lo stato si vede dal link **Stato della pubblicazione** in cima a ogni scheda del pannello, oppure nella pagina [Actions](https://github.com/Dragone-Racing/website/actions): pallino verde, pubblicato; rosso, non pubblicato.
 
-Se un salvataggio contiene un errore, il sito resta com'era e su GitHub si apre la issue **Ultimo aggiornamento non pubblicato**, con il link all'errore. Correggi il contenuto indicato e salva di nuovo: alla prima pubblicazione riuscita la issue si chiude da sola.
+Se un salvataggio contiene un errore, il sito resta com'era e su GitHub si apre la issue **Ultimo aggiornamento non pubblicato**. La issue (e l'email che arriva a chi segue il repository) riporta il messaggio d'errore, per esempio `Gara "2026-12-daytona-305": pilota "…" non trovato`; lo stesso messaggio compare nella pagina della pubblicazione su GitHub. Correggi il contenuto indicato e salva di nuovo: alla prima pubblicazione riuscita la issue si chiude da sola. Se la issue dice che il problema non riguarda i contenuti, basta riprovare con **Re-run jobs** dalla pagina dei dettagli.
 
 ## Regole sui contenuti
 
@@ -63,6 +63,7 @@ Variabili usate dalla build: `SITE_URL` (dominio), `SITE_BASE` (percorso di base
 | `src/lib/` | La logica: risultati, palmarès, statistiche, URL, caricamento dei dati |
 | `src/styles/` | Gli stili, uno per sezione |
 | `src/scripts/` | Il codice che gira nel browser: menu, piloti, filtri, reel |
+| `scripts/build-errors.ts` | Estrae il messaggio d'errore leggibile per la issue di pubblicazione non riuscita |
 | `src/pages/` | Le pagine: `/`, `/en/`, il reindirizzamento da `/it/` e `robots.txt` |
 | `public/` | File pubblicati così come sono, compresi i video del reel |
 | `tests/` | Test unitari, di build e nel browser |
