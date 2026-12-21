@@ -14,7 +14,7 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(t(lang, 'join.
 ---
 
 <section class="join" id="unisciti">
-  <Image src={site.joinPhoto} alt="" widths={[1200, 2048]} sizes="100vw" loading="lazy" decoding="async" />
+  <Image src={site.joinPhoto} alt="" widths={[1400, 2048, 3000]} sizes="max(100vw, 1500px)" loading="lazy" decoding="async" />
   <div class="wrap rv">
     <div class="kick">{t(lang, 'join.kicker')}</div>
     <h2>{t(lang, 'join.title')}<br /><span class="o">{t(lang, 'join.titleAccent')}</span></h2>

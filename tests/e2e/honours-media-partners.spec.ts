@@ -79,6 +79,21 @@ test.describe('partners', () => {
     expect(bad).toBe(0);
   });
 
+  test('logos sit in the middle of their tiles and the strip is as tall as a tile', async ({ page }) => {
+    await page.goto('/');
+    const m = await page.locator('#partner .mq-i').first().evaluate((item) => {
+      const tile = item.getBoundingClientRect();
+      const logo = item.querySelector('img')!.getBoundingClientRect();
+      const strip = item.closest('.mq')!.getBoundingClientRect();
+      return {
+        offCentre: Math.abs(logo.top + logo.height / 2 - (tile.top + tile.height / 2)),
+        stripExtra: strip.height - tile.height,
+      };
+    });
+    expect(m.offCentre).toBeLessThanOrEqual(2);
+    expect(m.stripExtra).toBeLessThanOrEqual(1);
+  });
+
   test('become a partner writes an email', async ({ page }) => {
     await page.goto('/');
     const href = await page.locator('#partner .pnote a').getAttribute('href');

@@ -12,20 +12,14 @@ const { site } = Astro.props;
 const { lang } = site;
 const logos = await Promise.all(
   site.partners.map(async (partner) => {
-    if (partner.logo.format === 'svg') {
-      return { ...partner, src: partner.logo.src, width: partner.logo.width, height: partner.logo.height };
-    }
+    if (partner.logo.format === 'svg') return { ...partner, src: partner.logo.src };
     const image = await getImage({ src: partner.logo, height: 160, format: 'webp' });
-    return {
-      ...partner,
-      src: image.src,
-      width: Number(image.attributes.width),
-      height: Number(image.attributes.height),
-    };
+    return { ...partner, src: image.src };
   }),
 );
 // The strip scrolls by half its length: each half needs enough logos to fill a wide screen.
 // Logos load eagerly (same few small files): lazy copies parked off to the side would appear blank as they slide in.
+// No width/height on the logos: a fixed height would size the tile row and push the logo off centre.
 const setsPerHalf = logos.length ? Math.ceil(12 / logos.length) : 0;
 const items = Array.from({ length: 2 * setsPerHalf }, (_, set) => logos.map((logo) => ({ ...logo, copy: set > 0 }))).flat();
 const mailto = `mailto:${site.email}?subject=${encodeURIComponent(t(lang, 'partners.mailSubject'))}`;
@@ -51,8 +45,6 @@ const mailto = `mailto:${site.email}?subject=${encodeURIComponent(t(lang, 'partn
                     <img
                       src={item.src}
                       alt={item.copy ? '' : item.name}
-                      width={item.width}
-                      height={item.height}
                       loading="eager"
                       fetchpriority="low"
                       decoding="async"

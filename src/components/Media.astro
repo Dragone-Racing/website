@@ -29,7 +29,14 @@ const tileWidth: Record<string, number> = { a: 1200, b: 1000, e: 1000, '': 600 }
           const tile = tileClass[i] ?? '';
           return (
             <figure class:list={[tile, 'rv']}>
-              <Image src={photo.image} alt={photo.alt} width={tileWidth[tile]} loading="lazy" decoding="async" />
+              <Image
+                src={photo.image}
+                alt={photo.alt}
+                width={tileWidth[tile]}
+                densities={[1, 2]}
+                loading="lazy"
+                decoding="async"
+              />
               <figcaption>{photo.caption}</figcaption>
             </figure>
           );
