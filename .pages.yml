@@ -57,6 +57,9 @@ content:
       - name: numero
         label: Numero
         type: string
+        pattern:
+          regex: '^(#[0-9]+.*)?$'
+          message: 'Inizia con # e il numero, es. #305 Platinum'
         description: 'Es. #305 Platinum. Inizia sempre con # e il numero. Lascia vuoto se non serve.'
       - name: vettura
         label: Vettura
@@ -164,6 +167,7 @@ content:
       - name: ruolo
         label: Ruolo
         type: object
+        required: true
         description: Es. Fondatore · Pilota
         fields: &testo_breve
           - { name: it, label: Italiano, type: string, required: true }
@@ -218,6 +222,7 @@ content:
       - name: categoria
         label: Categoria
         type: object
+        required: true
         description: Es. Squadre italiane
         fields: *testo_breve
       - name: vettura
@@ -257,6 +262,9 @@ content:
       - name: link
         label: Sito
         type: string
+        pattern:
+          regex: '^(https?://[^\s/?#]+\.[^\s/?#]+([/?#]\S*)?)?$'
+          message: 'Scrivi l''indirizzo completo, es. https://www.mylmu.app/'
         description: Indirizzo completo, es. https://www.mylmu.app/. Lascia vuoto se il partner non ha un sito.
       - name: logo
         label: Logo
@@ -296,17 +304,21 @@ content:
           - name: alt
             label: Descrizione per chi non vede
             type: object
+            required: true
             description: Cosa si vede nella foto, in una frase.
             fields: *testo_breve
       - name: reel_youtube
         label: Reel da YouTube
         type: string
-        description: Link del video del team, es. https://youtu.be/... Con un video compare il bottone del reel nell'apertura. Compila solo uno dei due campi del reel.
+        pattern:
+          regex: '^(https?://((www\.|m\.)?youtube(-nocookie)?\.com/(watch\?(\S*&)?v=|shorts/|embed/)|youtu\.be/)[A-Za-z0-9_-]{11}([?&#/]\S*)?)?$'
+          message: 'Incolla il link del video, es. https://youtu.be/... oppure https://www.youtube.com/watch?v=...'
+        description: Link del video del team, es. https://youtu.be/... Con un video compare il bottone del reel nell'apertura. Se compili anche il reel caricato qui, vale YouTube.
       - name: reel_video
         label: Reel caricato qui
         type: file
         options: { media: video }
-        description: In alternativa a YouTube, un file MP4 o WebM. Compila solo uno dei due campi del reel.
+        description: In alternativa a YouTube, un file MP4 o WebM. Se c'è anche un link YouTube, vale YouTube.
 
   - name: impostazioni
     label: Impostazioni del sito
@@ -317,6 +329,7 @@ content:
       - name: slogan
         label: Slogan dell'apertura
         type: object
+        required: true
         description: *stato
         fields: &testo_lungo
           - { name: it, label: Italiano, type: text, required: true }
@@ -324,10 +337,11 @@ content:
       - name: chi_siamo
         label: Chi siamo
         type: object
+        required: true
         fields:
-          - { name: titolo, label: Titolo, type: object, fields: *testo_breve }
-          - { name: titolo_evidenza, label: Titolo in evidenza (verde), type: object, fields: *testo_breve }
-          - { name: intro, label: Introduzione, type: object, fields: *testo_lungo }
+          - { name: titolo, label: Titolo, type: object, required: true, fields: *testo_breve }
+          - { name: titolo_evidenza, label: Titolo in evidenza (verde), type: object, required: true, fields: *testo_breve }
+          - { name: intro, label: Introduzione, type: object, required: true, fields: *testo_lungo }
           - name: paragrafi
             label: Paragrafi
             type: object
@@ -336,10 +350,16 @@ content:
       - name: email
         label: Email del team
         type: string
+        pattern:
+          regex: '^[^\s@:]+@[^\s@]+\.[^\s@]+$'
+          message: 'Scrivi un indirizzo email valido, es. info@dominio.it'
         required: true
       - name: instagram
         label: Profilo Instagram
         type: string
+        pattern:
+          regex: '^https?://(www\.)?instagram\.com/[A-Za-z0-9_.]+/?(\?\S*)?$'
+          message: 'Scrivi l''indirizzo del profilo, es. https://www.instagram.com/dragoneracing/'
         required: true
         description: Indirizzo completo, es. https://www.instagram.com/dragoneracing/
       - name: foto_apertura
@@ -350,10 +370,12 @@ content:
       - name: foto_chi_siamo
         label: Foto di "Chi siamo"
         type: object
+        required: true
         fields: *foto
       - name: foto_unisciti
         label: Foto di "Unisciti"
         type: object
+        required: true
         fields:
           - { name: immagine, label: Immagine, type: image, required: true, options: { media: immagini } }
       - name: posto_libero
@@ -374,6 +396,7 @@ content:
       - name: nome
         label: Nome
         type: object
+        required: true
         description: *stato
         fields: *testo_breve
       - name: filtro

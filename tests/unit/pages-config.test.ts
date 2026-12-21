@@ -3,12 +3,15 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { parse } from 'yaml';
-import { raceResult } from '../../src/lib/schema-helpers';
+import { carNumber, instagramProfile, optional, raceResult, teamEmail, webAddress, youtubeLink } from '../../src/lib/schema-helpers';
+import type { z } from 'astro/zod';
 
 interface Field {
   name: string;
   type: string;
   required?: boolean;
+  list?: unknown;
+  pattern?: string | { regex: string; message?: string };
   fields?: Field[];
   options?: { collection?: string; media?: string; values?: (string | { value: string; label: string })[] };
 }
@@ -109,6 +112,16 @@ describe('content path check', () => {
 });
 
 describe('.pages.yml', () => {
+  it('every group holding a required field is required itself (the panel checks inner fields only once a group has content)', () => {
+    const optionalGroups = (fields: Field[], at: string): string[] =>
+      fields.flatMap((f) => {
+        const path = `${at}.${f.name}`;
+        const own = f.type === 'object' && !f.list && !f.required && (f.fields ?? []).some((c) => c.required) ? [path] : [];
+        return [...own, ...optionalGroups(f.fields ?? [], path)];
+      });
+    expect(readConfig().content.flatMap((e) => optionalGroups(e.fields, e.name))).toEqual([]);
+  });
+
   it('a race cannot be saved without a result, and every choice of the dropdown is a valid result', () => {
     const fields = readConfig().content.find((e) => e.name === 'gare')?.fields ?? [];
     const field = fields.find((f) => f.name === 'risultato');
@@ -167,4 +180,81 @@ describe('.pages.yml', () => {
       'campionati',
     ]);
   });
+});
+
+describe('text the panel checks with a pattern', () => {
+  const cases: { at: string; schema: z.ZodType; ok: string[]; bad: string[] }[] = [
+    {
+      at: 'gare.numero',
+      schema: optional(carNumber),
+      ok: ['', '#305 Platinum', '#522', '#7'],
+      bad: ['305 Platinum', '# 305', 'Platinum #305', '#'],
+    },
+    {
+      at: 'partner.link',
+      schema: optional(webAddress),
+      ok: ['', 'https://www.mylmu.app/', 'http://example.com', 'https://shop.example.it/pagina?x=1'],
+      bad: ['www.mylmu.app', 'mylmu.app', 'javascript:alert(1)', 'mailto:info@example.com', 'https://localhost', 'https://exa mple.com', 'ftp://example.com'],
+    },
+    {
+      at: 'impostazioni.instagram',
+      schema: instagramProfile,
+      ok: [
+        'https://www.instagram.com/dragoneracing/',
+        'https://instagram.com/dragoneracing',
+        'https://www.instagram.com/dragone.racing_it/',
+        'https://www.instagram.com/dragoneracing?igsh=MXVhbmR4',
+      ],
+      bad: ['www.instagram.com/dragoneracing', '@dragoneracing', 'https://www.facebook.com/dragoneracing', 'https://www.instagram.com/'],
+    },
+    {
+      at: 'impostazioni.email',
+      schema: teamEmail,
+      ok: ['dragoneracingteam@gmail.com', 'info@dragone-racing.it'],
+      bad: ['dragone racing@gmail.com', 'dragoneracing@gmail', '@gmail.com', 'mailto:info@dragone.it'],
+    },
+    {
+      at: 'galleria.reel_youtube',
+      schema: optional(youtubeLink),
+      ok: [
+        '',
+        'https://youtu.be/dQw4w9WgXcQ',
+        'https://youtu.be/dQw4w9WgXcQ?si=abc',
+        'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+        'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=10s',
+        'https://www.youtube.com/watch?feature=share&v=dQw4w9WgXcQ',
+        'https://m.youtube.com/watch?v=dQw4w9WgXcQ',
+        'https://youtube.com/shorts/dQw4w9WgXcQ',
+        'https://www.youtube.com/embed/dQw4w9WgXcQ',
+      ],
+      bad: ['https://www.youtube.com/', 'https://vimeo.com/123456', 'youtu.be/dQw4w9WgXcQ', 'https://youtu.be/corto', 'https://www.youtube.com/@dragoneracing'],
+    },
+  ];
+
+  const field = (at: string): Field | undefined => {
+    const [entry, ...path] = at.split('.');
+    let fields = readConfig().content.find((e) => e.name === entry)?.fields ?? [];
+    let found: Field | undefined;
+    for (const name of path) {
+      found = fields.find((f) => f.name === name);
+      fields = found?.fields ?? [];
+    }
+    return found;
+  };
+
+  for (const { at, schema, ok, bad } of cases) {
+    it(`${at}: the panel accepts exactly what the build accepts, and explains why in Italian`, () => {
+      const pattern = field(at)?.pattern;
+      expect(pattern, 'pattern').toMatchObject({ regex: expect.any(String), message: expect.any(String) });
+      const regex = new RegExp(typeof pattern === 'object' ? pattern.regex : '');
+      for (const value of ok) {
+        expect(regex.test(value), `panel «${value}»`).toBe(true);
+        expect(schema.safeParse(value).success, `build «${value}»`).toBe(true);
+      }
+      for (const value of bad) {
+        expect(regex.test(value), `panel «${value}»`).toBe(false);
+        expect(schema.safeParse(value).success, `build «${value}»`).toBe(false);
+      }
+    });
+  }
 });

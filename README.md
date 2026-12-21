@@ -29,9 +29,12 @@ Se un salvataggio contiene un errore, il sito resta com'era e su GitHub si apre 
 
 - **Loghi dei partner:** PNG, SVG o WebP con sfondo trasparente. Sul sito i loghi diventano bianchi.
 - **Togliere un pilota:** spegni **Attivo**, non cancellare la scheda. Le gare passate continuano a citarlo; se una gara cita un pilota cancellato, la pubblicazione si ferma.
+- **Campionati e immagini usati altrove:** non cancellare un campionato citato da gare o titoli, né un'immagine usata in una scheda: la pubblicazione si ferma e la segnalazione dice quale manca.
+- **Indirizzi:** il pannello controlla numero della vettura (`#305 …`), sito dei partner, Instagram, email e link YouTube prima di salvare, con le stesse regole della pubblicazione.
+- **Ordine:** piloti e partner si ordinano per numero; vanno bene anche i decimali (1.5 per mettere qualcosa tra 1 e 2).
 - **Galleria:** esattamente 6 foto orizzontali. La 1ª, la 2ª e la 5ª sono le più grandi.
 - **Apertura:** esattamente 3 foto.
-- **Reel:** un link YouTube oppure un file MP4/WebM caricato nel pannello, non entrambi. Senza reel il bottone non compare.
+- **Reel:** un link YouTube oppure un file MP4/WebM caricato nel pannello; se ci sono entrambi vale YouTube. Senza reel il bottone non compare.
 - **Inglese:** se un testo inglese resta vuoto, il sito inglese mostra quello italiano.
 - **Gare:** il **Risultato** è obbligatorio: scegli la posizione (da 1° a 60°) oppure **Ritirato (DNF)**. La stagione puoi scriverla anche in minuscolo (s14): sul sito è sempre S14. Se non sai il giorno esatto, usa il 1° del mese: il sito mostra solo mese e anno.
 
