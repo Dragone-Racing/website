@@ -47,3 +47,24 @@ test.describe('photos stay sharp', () => {
     });
   }
 });
+
+test('on a phone the opening shows the whole photo, framed per slide like the mockup', async ({ browser }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'the test sets up its own screen');
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+  const page = await context.newPage();
+  await page.goto('http://localhost:4321/');
+  await page.waitForFunction(() => [...document.querySelectorAll<HTMLImageElement>('.hero .sl')].every((i) => i.complete));
+  const shapes = await page.locator('.hero .sl').evaluateAll((imgs) =>
+    Promise.all(
+      (imgs as HTMLImageElement[]).map(async (img) => {
+        const file = new Image();
+        file.src = img.currentSrc;
+        await file.decode();
+        return { aspect: file.naturalWidth / file.naturalHeight, position: getComputedStyle(img).objectPosition };
+      }),
+    ),
+  );
+  await context.close();
+  for (const { aspect } of shapes) expect(aspect).toBeGreaterThan(2);
+  expect(shapes.map((s) => s.position)).toEqual(['50% 55%', '45% 50%', '60% 60%']);
+});

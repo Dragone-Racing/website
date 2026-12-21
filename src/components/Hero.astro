@@ -1,5 +1,5 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import '../styles/hero.css';
 import { loc, t } from '../i18n/ui';
 import type { Honour } from '../lib/races';
@@ -27,37 +27,22 @@ function tickerItem(h: Honour): { badge: string; text: string } {
   return { badge: `P${race.position}`, text: [race.name, championship].filter(Boolean).join(' · ') };
 }
 const ticker = site.ticker.map(tickerItem);
-
-// Phones get a portrait crop at the original resolution: a wide photo stretched over a tall screen turns blurry.
-const portraitRatio = 3 / 4;
-const slides = await Promise.all(
-  site.heroSlides.map(async (slide) => {
-    const full = Math.min(slide.image.width, Math.round(slide.image.height * portraitRatio));
-    const crops = await Promise.all(
-      [...new Set([Math.min(600, full), full])].map((width) =>
-        getImage({ src: slide.image, width, height: Math.round(width / portraitRatio), fit: 'cover', format: 'webp' }),
-      ),
-    );
-    return { ...slide, portrait: crops.map((crop) => `${crop.src} ${crop.attributes.width}w`).join(', ') };
-  }),
-);
 ---
 
 <section class="hero" aria-label="Dragone Racing">
   {
-    slides.map((slide, i) => (
-      <picture>
-        <source media="(orientation: portrait)" srcset={slide.portrait} sizes="max(100vw, 75vh)" type="image/webp" />
-        <Image
-          class={`sl s${i + 1}`}
-          src={slide.image}
-          alt={slide.alt}
-          widths={[1400, 2048, 2400, 3000]}
-          sizes="max(100vw, 245vh)"
-          loading={i === 0 ? 'eager' : 'lazy'}
-          fetchpriority={i === 0 ? 'high' : undefined}
-        />
-      </picture>
+    // The photos are wide and cover a screen of any shape: on a phone the visible part is
+    // the photo's full height, so the file is chosen by height (245vh ≈ height × aspect ratio).
+    site.heroSlides.map((slide, i) => (
+      <Image
+        class={`sl s${i + 1}`}
+        src={slide.image}
+        alt={slide.alt}
+        widths={[1400, 2048, 2400, 3000]}
+        sizes="max(100vw, 245vh)"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : undefined}
+      />
     ))
   }
   <div class="shade"></div>
@@ -84,7 +69,7 @@ const slides = await Promise.all(
         </div>
       </div>
       <div class="hero-side" aria-hidden="true">
-        <div class="caps">{slides.map((slide, i) => <span class={`c${i + 1}`}>{slide.caption}</span>)}</div>
+        <div class="caps">{site.heroSlides.map((slide, i) => <span class={`c${i + 1}`}>{slide.caption}</span>)}</div>
         <div class="bars"><i><b class="b1"></b></i><i><b class="b2"></b></i><i><b class="b3"></b></i></div>
       </div>
     </div>
