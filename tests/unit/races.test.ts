@@ -41,8 +41,7 @@ const rawRace = (over: Partial<RawRace> = {}): RawRace => ({
   classe: 'LMGT3',
   numero: '#305 Platinum',
   vettura: 'Porsche 911 GT3 R EVO',
-  posizione: 2,
-  ritirato: false,
+  risultato: { position: 2, dnf: false },
   piloti: ['src/content/piloti/stefano-dragone.yaml', 'danilo-magnani'],
   ...over,
 });
@@ -74,6 +73,15 @@ describe('resolveRaces', () => {
       dnf: false,
       drivers: [dragone, magnani],
     });
+  });
+
+  it('maps a retirement', () => {
+    const [race] = resolveRaces(
+      [{ id: '2026-08-2-4h-le-mans', data: rawRace({ risultato: { position: undefined, dnf: true } }) }],
+      drivers,
+      champs,
+    );
+    expect(race).toMatchObject({ position: undefined, dnf: true });
   });
 
   it('fails on a missing driver and says how to hide one instead', () => {

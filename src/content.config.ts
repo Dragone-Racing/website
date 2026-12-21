@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { emptyToUndefined } from './lib/schema-helpers';
+import { emptyToUndefined, raceResult, season } from './lib/schema-helpers';
 import { isReelVideoPath, youtubeId } from './lib/url';
 
 // References between files (race -> drivers, race -> championship) are plain
@@ -39,29 +39,24 @@ const piloti = defineCollection({
 
 const gare = defineCollection({
   loader: folder('gare'),
-  schema: z
-    .object({
-      nome: z.string().min(1),
-      data: z.coerce.date(),
-      campionato: opt(z.string()),
-      stagione: opt(z.string()),
-      classe: carClass,
-      numero: opt(z.string().regex(/^#\d+/, 'Il numero inizia con # e le cifre, es. #305 Platinum')),
-      vettura: opt(z.string()),
-      posizione: opt(z.number().int().min(1).max(99)),
-      ritirato: flag(false),
-      piloti: refList,
-    })
-    .refine((d) => (d.posizione !== undefined) !== d.ritirato, {
-      message: 'Indica la posizione oppure "Ritirato", non entrambi e non nessuno dei due',
-    }),
+  schema: z.object({
+    nome: z.string().min(1),
+    data: z.coerce.date(),
+    campionato: opt(z.string()),
+    stagione: opt(season),
+    classe: carClass,
+    numero: opt(z.string().regex(/^#\d+/, 'Il numero inizia con # e le cifre, es. #305 Platinum')),
+    vettura: opt(z.string()),
+    risultato: raceResult,
+    piloti: refList,
+  }),
 });
 
 const titoli = defineCollection({
   loader: folder('titoli'),
   schema: z.object({
     campionato: z.string().min(1),
-    stagione: z.string().min(1),
+    stagione: season.min(1),
     categoria: localized,
     vettura: opt(z.string()),
     piloti: refList,

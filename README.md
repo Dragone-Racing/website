@@ -13,7 +13,7 @@ Sezioni del pannello:
 
 | Sezione | Cosa contiene |
 |---|---|
-| Gare | Ogni gara: data, campionato, classe, numero, vettura, posizione o ritiro, piloti. La tabella Risultati mostra le ultime 10; vittorie e podi finiscono anche nel Palmarès. |
+| Gare | Ogni gara: data, campionato, stagione, classe, numero, vettura, risultato (posizione o ritiro), piloti. La tabella Risultati mostra le ultime 10; vittorie e podi finiscono anche nel Palmarès. |
 | Piloti | Nome, ruolo, categorie, ritratto e ordine nell'elenco. |
 | Titoli | I campionati vinti, mostrati nel Palmarès. |
 | Partner | Nome, sito, logo e ordine nella striscia dei partner. |
@@ -33,7 +33,7 @@ Se un salvataggio contiene un errore, il sito resta com'era e su GitHub si apre 
 - **Apertura:** esattamente 3 foto.
 - **Reel:** un link YouTube oppure un file MP4/WebM caricato nel pannello, non entrambi. Senza reel il bottone non compare.
 - **Inglese:** se un testo inglese resta vuoto, il sito inglese mostra quello italiano.
-- **Gare:** indica la posizione oppure **Ritirato**, mai entrambi. Se non sai il giorno esatto, usa il 1° del mese: il sito mostra solo mese e anno.
+- **Gare:** il **Risultato** è obbligatorio: scegli la posizione (da 1° a 60°) oppure **Ritirato (DNF)**. La stagione puoi scriverla anche in minuscolo (s14): sul sito è sempre S14. Se non sai il giorno esatto, usa il 1° del mese: il sito mostra solo mese e anno.
 
 ## Sviluppo locale
 

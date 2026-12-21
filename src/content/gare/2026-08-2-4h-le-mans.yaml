@@ -2,5 +2,5 @@ nome: 2.4 Ore di Le Mans
 data: 2026-08-15
 campionato: src/content/campionati/team-champ.yaml
 classe: LMGT3
-ritirato: true
+risultato: DNF
 piloti: []

@@ -3,8 +3,7 @@ data: 2026-07-25
 campionato: src/content/campionati/elms-world-tour.yaml
 classe: LMGT3
 vettura: Porsche 911 GT3 R EVO
-posizione: 2
-ritirato: false
+risultato: '2'
 piloti:
   - src/content/piloti/stefano-dragone.yaml
   - src/content/piloti/giovanni-giordano.yaml

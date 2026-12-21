@@ -3,7 +3,6 @@ data: 2026-07-10
 campionato: src/content/campionati/wec-xperience.yaml
 classe: LMGT3
 vettura: Porsche 911 GT3 R EVO
-posizione: 3
-ritirato: false
+risultato: '3'
 piloti:
   - src/content/piloti/giovanni-giordano.yaml

@@ -3,12 +3,14 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { parse } from 'yaml';
+import { raceResult } from '../../src/lib/schema-helpers';
 
 interface Field {
   name: string;
   type: string;
+  required?: boolean;
   fields?: Field[];
-  options?: { collection?: string; media?: string };
+  options?: { collection?: string; media?: string; values?: (string | { value: string; label: string })[] };
 }
 interface Entry {
   name: string;
@@ -107,6 +109,17 @@ describe('content path check', () => {
 });
 
 describe('.pages.yml', () => {
+  it('a race cannot be saved without a result, and every choice of the dropdown is a valid result', () => {
+    const fields = readConfig().content.find((e) => e.name === 'gare')?.fields ?? [];
+    const field = fields.find((f) => f.name === 'risultato');
+    expect(field).toMatchObject({ type: 'select', required: true });
+    const values = (field?.options?.values ?? []).map((v) => (typeof v === 'string' ? v : v.value));
+    expect(values).toEqual([...Array.from({ length: 60 }, (_, i) => String(i + 1)), 'DNF']);
+    for (const value of values) expect(raceResult.safeParse(value).success, value).toBe(true);
+    expect(fields.map((f) => f.name)).not.toContain('posizione');
+    expect(fields.map((f) => f.name)).not.toContain('ritirato');
+  });
+
   it('every content path exists, as a folder for collections and a file for files', () => {
     expect(pathProblems(readConfig().content, root)).toEqual([]);
   });

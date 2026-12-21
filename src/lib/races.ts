@@ -49,8 +49,8 @@ export interface RawRace {
   classe: CarClass;
   numero?: string;
   vettura?: string;
-  posizione?: number;
-  ritirato: boolean;
+  /** From the required "Risultato" field: a position, or a retirement. */
+  risultato: { position: number; dnf: false } | { position: undefined; dnf: true };
   piloti: string[];
 }
 
@@ -109,8 +109,8 @@ export function resolveRaces(
       carClass: data.classe,
       entry: data.numero,
       car: data.vettura,
-      position: data.posizione,
-      dnf: data.ritirato,
+      position: data.risultato.position,
+      dnf: data.risultato.dnf,
       drivers: resolveDrivers(data.piloti, drivers, owner),
     };
   });

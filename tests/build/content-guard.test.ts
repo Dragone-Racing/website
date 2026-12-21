@@ -25,7 +25,10 @@ function edit(file: string, change: (data: Data) => void): void {
   writeFileSync(file, stringify(data));
 }
 
-function build(mutate?: (dir: string) => void): { code: number; output: string } {
+function build(
+  mutate?: (dir: string) => void,
+  inspect?: (out: string) => string,
+): { code: number; output: string } {
   const dir = mkdtempSync(join(tmpdir(), 'dr-guard-'));
   try {
     cpSync(root, dir, {
@@ -39,7 +42,8 @@ function build(mutate?: (dir: string) => void): { code: number; output: string }
       encoding: 'utf8',
       env: { ...process.env, FORCE_COLOR: '0' },
     });
-    return { code: result.status ?? 1, output: `${result.stdout}\n${result.stderr}` };
+    const seen = result.status === 0 && inspect ? `\nseen: ${inspect(join(dir, 'dist'))}` : '';
+    return { code: result.status ?? 1, output: `${result.stdout}\n${result.stderr}${seen}` };
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -72,15 +76,30 @@ describe('content guard', () => {
     expect(output).toContain('pilota "nessuno" non trovato');
   });
 
-  it('stops a race that is both placed and retired', () => {
+  it('stops a race saved without a result and says what to choose', () => {
     const { code, output } = build((dir) =>
       edit(firstFile(dir, 'gare'), (race) => {
-        race.posizione = 2;
-        race.ritirato = true;
+        delete race.risultato;
       }),
     );
     expect(code).not.toBe(0);
-    expect(output).toContain('non entrambi');
+    expect(output).toContain('Scegli il risultato: una posizione oppure Ritirato (DNF)');
+  });
+
+  it('shows a season typed in lowercase in capitals', () => {
+    const { code, output } = build((dir) => {
+      edit(firstFile(dir, 'gare'), (race) => {
+        race.stagione = 's99';
+      });
+      edit(firstFile(dir, 'titoli'), (title) => {
+        title.stagione = 's98';
+      });
+    }, (out) => {
+      const html = readFileSync(join(out, 'index.html'), 'utf8');
+      return [html.includes('S99'), html.includes('s99'), html.includes('Stagione 98')].join();
+    });
+    expect(code, output).toBe(0);
+    expect(output).toContain('seen: true,false,true');
   });
 
   it('stops a partner whose logo file is missing', () => {

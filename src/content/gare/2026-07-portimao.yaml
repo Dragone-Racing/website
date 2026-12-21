@@ -3,7 +3,6 @@ data: 2026-07-15
 campionato: src/content/campionati/wec-xperience.yaml
 classe: Hypercar
 vettura: Ferrari 499P
-posizione: 3
-ritirato: false
+risultato: '3'
 piloti:
   - src/content/piloti/stefano-dragone.yaml

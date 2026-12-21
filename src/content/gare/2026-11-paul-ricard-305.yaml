@@ -5,8 +5,7 @@ stagione: S13
 classe: LMGT3
 numero: "#305 Platinum"
 vettura: Porsche 911 GT3 R EVO
-posizione: 2
-ritirato: false
+risultato: '2'
 piloti:
   - src/content/piloti/stefano-dragone.yaml
   - src/content/piloti/danilo-magnani.yaml

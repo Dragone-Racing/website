@@ -3,6 +3,5 @@ data: 2026-09-15
 campionato: src/content/campionati/wec.yaml
 stagione: S12
 classe: LMGT3
-posizione: 10
-ritirato: false
+risultato: '10'
 piloti: []
