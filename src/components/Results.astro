@@ -1,0 +1,95 @@
+---
+import '../styles/results.css';
+import { loc, t } from '../i18n/ui';
+import { surnames } from '../lib/races';
+import type { SiteData } from '../lib/site';
+
+interface Props {
+  site: SiteData;
+}
+
+const { site } = Astro.props;
+const { lang } = site;
+---
+
+<section class="sec" id="risultati">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="kick">{t(lang, 'results.kicker')}</div>
+        <h2 class="h2">{t(lang, 'results.title')}<br /><span class="l">{t(lang, 'results.titleAccent')}</span></h2>
+      </div>
+      <p class="lead" style="max-width:24rem">{t(lang, 'results.lead')}</p>
+    </div>
+    <div class="tt rv">
+      <div class="tt-top">
+        <div class="tabs" role="group" aria-label={t(lang, 'results.filterLabel')}>
+          <button type="button" class="on" data-f="all" aria-pressed="true">{t(lang, 'results.all')}</button>
+          {
+            site.groups.map((g) => (
+              <button type="button" data-f={g} aria-pressed="false">
+                {t(lang, `results.group.${g}` as const)}
+              </button>
+            ))
+          }
+        </div>
+        {
+          site.latestYear && (
+            <span class="tt-live">
+              <i class="dot" />
+              {t(lang, 'results.live', { year: String(site.latestYear) })}
+            </span>
+          )
+        }
+      </div>
+      <div class="tt-scroll" tabindex="0" role="region" aria-label={t(lang, 'nav.results')}>
+        <table class="tt-t">
+          <thead>
+            <tr>
+              <th scope="col" style="width:8%">{t(lang, 'results.col.pos')}</th>
+              <th scope="col" style="width:30%">{t(lang, 'results.col.race')}</th>
+              <th scope="col" style="width:17%">{t(lang, 'results.col.championship')}</th>
+              <th scope="col" style="width:11%">{t(lang, 'results.col.class')}</th>
+              <th scope="col" style="width:15%">{t(lang, 'results.col.entry')}</th>
+              <th scope="col" style="width:19%;text-align:right">{t(lang, 'results.col.drivers')}</th>
+            </tr>
+          </thead>
+          <tbody id="ttBody">
+            {
+              site.rows.map(({ race, inAll, inGroup }) => (
+                <tr
+                  data-g={race.championship?.group ?? ''}
+                  data-all={inAll ? '1' : '0'}
+                  data-ingroup={inGroup ? '1' : '0'}
+                  hidden={!inAll}
+                >
+                  <td class="tp">
+                    {race.dnf ? (
+                      <span class="dnf">DNF</span>
+                    ) : (
+                      <span class:list={[{ top3: (race.position ?? 99) <= 3 }]}>P{race.position}</span>
+                    )}
+                  </td>
+                  <td class="tev">{race.name}</td>
+                  <td class="tm">
+                    {race.championship
+                      ? [loc(race.championship.name, lang), race.season].filter(Boolean).join(' ')
+                      : '—'}
+                  </td>
+                  <td class="tm">
+                    <i class="chip">{race.carClass}</i>
+                  </td>
+                  <td class="tm">{race.entry ?? '—'}</td>
+                  <td class="tm tr">{surnames(race.drivers)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/results';
+</script>

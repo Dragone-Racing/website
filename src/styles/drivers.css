@@ -1,0 +1,23 @@
+/* PILOTI v2 roster */
+.roster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.r-stage{position:relative;aspect-ratio:4/4.5;overflow:hidden;background:radial-gradient(90% 60% at 50% 100%,rgba(184,255,31,.38),rgba(184,255,31,0) 66%),var(--bg2);border:1px solid var(--line)}
+.r-stage img{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;transform:translateX(-50%);mix-blend-mode:lighten;transition:opacity .3s}
+.r-stage::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,6,5,.95) 0%,rgba(5,6,5,0) 42%)}
+.r-num{position:absolute;top:-.12em;left:.08em;font-weight:900;font-stretch:125%;font-size:clamp(7rem,15vw,14rem);line-height:1;color:transparent;-webkit-text-stroke:1px rgba(184,255,31,.4);letter-spacing:-.04em}
+.r-info{position:absolute;left:clamp(1.2rem,2.4vw,2rem);right:clamp(1.2rem,2.4vw,2rem);bottom:clamp(1.2rem,2.4vw,2rem);z-index:2}
+.r-info small{font:500 .72rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.r-fn{margin-top:.8rem;font-weight:500;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.r-ln{font-weight:900;font-stretch:125%;font-size:clamp(2.2rem,4.2vw,3.8rem);line-height:.9;text-transform:uppercase;letter-spacing:-.02em}
+.r-info .cars{display:flex;gap:.35rem;margin-top:1rem}
+.r-info .cars i,.slab .cars i{font:600 .62rem/1 'JetBrains Mono',monospace;font-style:normal;letter-spacing:.1em;padding:.35rem .45rem;border:1px solid rgba(255,255,255,.25)}
+.r-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:none}
+.r-item{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:3.2rem 1fr auto;align-items:center;gap:1rem;padding:1.25rem .4rem;border-bottom:1px solid var(--line);cursor:pointer;transition:padding .3s var(--fx),background .3s,color .3s}
+.r-item .n{font:500 .78rem 'JetBrains Mono',monospace;color:var(--dim)}
+.r-item .nm{font-weight:900;font-stretch:120%;font-size:clamp(1.1rem,1.8vw,1.55rem);text-transform:uppercase;letter-spacing:-.01em}
+.r-item .rl{font:500 .68rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:right}
+.r-item:hover,.r-item.on,.r-item:focus-visible{padding-left:1.2rem;background:linear-gradient(90deg,rgba(184,255,31,.1),rgba(184,255,31,0));box-shadow:inset 3px 0 0 var(--lime)}
+.r-item.on .nm,.r-item:hover .nm{color:var(--lime)}
+.r-item.open .nm,.r-item.open .rl{color:var(--lime)}
+.r-hint{margin-top:1rem;font:500 .68rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+@media (max-width:900px){.roster{grid-template-columns:1fr}}
+

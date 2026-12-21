@@ -1,0 +1,95 @@
+---
+import { getImage } from 'astro:assets';
+import '../styles/drivers.css';
+import { t } from '../i18n/ui';
+import type { SiteData } from '../lib/site';
+
+interface Props {
+  site: SiteData;
+}
+
+const { site } = Astro.props;
+const { lang } = site;
+const number = (i: number) => String(i + 1).padStart(2, '0');
+const drivers = await Promise.all(
+  site.drivers.map(async (d) => {
+    const portrait = await getImage({ src: d.portrait, width: 600, format: 'webp' });
+    return {
+      firstName: d.firstName,
+      lastName: d.lastName,
+      role: d.role,
+      categories: d.categories.map((c) => c.toUpperCase()),
+      src: portrait.src,
+      width: portrait.attributes.width as number,
+      height: portrait.attributes.height as number,
+      alt: t(lang, 'drivers.portraitAlt', { name: `${d.firstName} ${d.lastName}` }),
+    };
+  }),
+);
+const first = drivers[0];
+---
+
+<section class="sec" id="piloti">
+  <div class="ghost" aria-hidden="true">{t(lang, 'drivers.ghost')}</div>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="kick">{t(lang, 'drivers.kicker')}</div>
+        <h2 class="h2">{t(lang, 'drivers.title')}<br /><span class="l">{t(lang, 'drivers.titleAccent')}</span></h2>
+      </div>
+      <p class="lead" style="max-width:24rem">{t(lang, 'drivers.lead')}</p>
+    </div>
+    <div class="roster">
+      {
+        first && (
+          <div class="r-stage rv" aria-live="polite">
+            <div class="r-num" id="rNum" aria-hidden="true">01</div>
+            <img id="rImg" src={first.src} alt={first.alt} width={first.width} height={first.height} loading="lazy" decoding="async" />
+            <div class="r-info">
+              <small id="rRole">{first.role}</small>
+              <div class="r-fn" id="rFn">{first.firstName}</div>
+              <div class="r-ln" id="rLn">{first.lastName}</div>
+              <div class="cars" id="rCars">{first.categories.map((c) => <i>{c}</i>)}</div>
+            </div>
+          </div>
+        )
+      }
+      <div class="rv">
+        <ol class="r-list">
+          {
+            drivers.map((d, i) => (
+              <li>
+                <button
+                  type="button"
+                  class:list={['r-item', { on: i === 0 }]}
+                  data-i={i}
+                  aria-current={i === 0 ? 'true' : undefined}
+                >
+                  <span class="n">{number(i)}</span>
+                  <span class="nm">{d.firstName} {d.lastName}</span>
+                  <span class="rl">{d.role}</span>
+                </button>
+              </li>
+            ))
+          }
+          {
+            site.openSeat && (
+              <li>
+                <a class="r-item open" href="#unisciti">
+                  <span class="n">{number(drivers.length)}</span>
+                  <span class="nm">{t(lang, 'drivers.openSeat')}</span>
+                  <span class="rl">{t(lang, 'drivers.apply')}</span>
+                </a>
+              </li>
+            )
+          }
+        </ol>
+        {first && <p class="r-hint">{t(lang, 'drivers.hint')}</p>}
+      </div>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="drivers-data" set:html={JSON.stringify(drivers).replace(/</g, '\\u003c')} />
+<script>
+  import '../scripts/roster';
+</script>

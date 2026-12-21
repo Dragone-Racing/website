@@ -3,8 +3,10 @@ import type { Lang } from '../i18n/ui';
 import Base from '../layouts/Base.astro';
 import { loadSite } from '../lib/site';
 import About from './About.astro';
+import Drivers from './Drivers.astro';
 import Footer from './Footer.astro';
 import Hero from './Hero.astro';
+import Results from './Results.astro';
 import Nav from './Nav.astro';
 
 interface Props {
@@ -19,6 +21,8 @@ const site = await loadSite(Astro.props.lang);
   <main id="top">
     <Hero site={site} />
     <About site={site} />
+    <Drivers site={site} />
+    <Results site={site} />
   </main>
   <Footer site={site} />
 </Base>

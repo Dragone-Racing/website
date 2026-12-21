@@ -1,0 +1,25 @@
+/* RISULTATI v2 timing tower */
+.tt{border:1px solid var(--line);background:var(--bg2)}
+.tt-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 1.2rem;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:.35rem;flex-wrap:wrap}
+.tabs button{border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font:600 .7rem 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;padding:.7rem .9rem;cursor:pointer;transition:.2s}
+.tabs button:hover{border-color:var(--lime)}
+.tabs button.on{background:var(--lime);color:#050605;border-color:var(--lime)}
+.tt-live{display:flex;align-items:center;gap:.6rem;font:500 .68rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.tt-t{width:100%;min-width:760px;border-collapse:separate;border-spacing:0}
+.tt-t th{font:500 .64rem 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);text-align:left;padding:.9rem 1rem;border-bottom:1px solid var(--line)}
+.tt-t td{padding:0 1rem;height:3.9rem;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
+.tt-t tbody tr:hover td{background:rgba(184,255,31,.05)}
+.tt-t tbody tr:last-child td{border-bottom:0}
+.tt-t .tp{padding:0;width:5.2rem}
+.tt-t .tp span{display:grid;place-items:center;height:3.9rem;font-weight:900;font-stretch:115%;font-size:1.05rem;background:#151a16;box-shadow:inset -3px 0 0 #2a322c}
+.tt-t .tp span.top3{background:var(--lime);color:#050605;box-shadow:none}
+.tt-t .tp span.dnf{background:transparent;color:#ff7a6e}
+.tt-t .tev{font-weight:800;font-stretch:112%;font-size:1rem;text-transform:uppercase}
+.tt-t .tm{font:500 .74rem 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--mut)}
+.tt-t .tr{text-align:right}
+.chip{font-style:normal;padding:.28rem .45rem;border:1px solid var(--lime);color:var(--lime);font-weight:700;font-size:.62rem;letter-spacing:.12em}
+
+.tt-scroll{overflow-x:auto}
+.tt-t .tev{overflow-wrap:anywhere}
+html:not(.js) .tabs{visibility:hidden}
