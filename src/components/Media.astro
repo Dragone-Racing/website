@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import '../styles/media.css';
+import { t } from '../i18n/ui';
+import type { SiteData } from '../lib/site';
+
+interface Props {
+  site: SiteData;
+}
+
+const { site } = Astro.props;
+const { lang } = site;
+const tileClass = ['a', 'b', '', '', 'e', ''];
+const tileWidth: Record<string, number> = { a: 1200, b: 1000, e: 1000, '': 600 };
+---
+
+<section class="sec" id="media">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="kick">{t(lang, 'media.kicker')}</div>
+        <h2 class="h2">{t(lang, 'media.title')}<br /><span class="l">{t(lang, 'media.titleAccent')}</span></h2>
+      </div>
+      <p class="lead" style="max-width:24rem">{t(lang, 'media.lead')}</p>
+    </div>
+    <div class="bento">
+      {
+        site.gallery.map((photo, i) => {
+          const tile = tileClass[i] ?? '';
+          return (
+            <figure class:list={[tile, 'rv']}>
+              <Image src={photo.image} alt={photo.alt} width={tileWidth[tile]} loading="lazy" decoding="async" />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          );
+        })
+      }
+      <a class="ig rv" href={site.instagram} target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.5" cy="6.5" r=".6" fill="currentColor"></circle>
+        </svg>
+        <div><b>{t(lang, 'media.instagram')}</b><span>{site.instagramHandle} ↗</span></div>
+      </a>
+    </div>
+  </div>
+</section>

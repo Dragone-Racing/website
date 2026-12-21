@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import '../styles/join.css';
+import { t } from '../i18n/ui';
+import type { SiteData } from '../lib/site';
+
+interface Props {
+  site: SiteData;
+}
+
+const { site } = Astro.props;
+const { lang } = site;
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent(t(lang, 'join.mailSubject'))}`;
+---
+
+<section class="join" id="unisciti">
+  <Image src={site.joinPhoto} alt="" widths={[1200, 2048]} sizes="100vw" loading="lazy" decoding="async" />
+  <div class="wrap rv">
+    <div class="kick">{t(lang, 'join.kicker')}</div>
+    <h2>{t(lang, 'join.title')}<br /><span class="o">{t(lang, 'join.titleAccent')}</span></h2>
+    <p class="lead">{t(lang, 'join.lead')}</p>
+    <div class="hero-b">
+      <a class="btn btn-lime" href={mailto}>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="1"></rect>
+          <path d="m3 7 9 6 9-6"></path>
+        </svg>
+        {t(lang, 'join.write')}
+      </a>
+      <a class="btn btn-ghost" href={site.instagram} target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+        </svg>
+        Instagram ↗
+      </a>
+    </div>
+  </div>
+</section>

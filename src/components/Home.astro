@@ -6,6 +6,10 @@ import About from './About.astro';
 import Drivers from './Drivers.astro';
 import Footer from './Footer.astro';
 import Hero from './Hero.astro';
+import Join from './Join.astro';
+import Media from './Media.astro';
+import Palmares from './Palmares.astro';
+import Partners from './Partners.astro';
 import Results from './Results.astro';
 import Nav from './Nav.astro';
 
@@ -23,6 +27,10 @@ const site = await loadSite(Astro.props.lang);
     <About site={site} />
     <Drivers site={site} />
     <Results site={site} />
+    <Palmares site={site} />
+    <Media site={site} />
+    <Partners site={site} />
+    <Join site={site} />
   </main>
   <Footer site={site} />
 </Base>

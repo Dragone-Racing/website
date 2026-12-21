@@ -1,0 +1,92 @@
+---
+import { getImage } from 'astro:assets';
+import '../styles/partners.css';
+import { t } from '../i18n/ui';
+import type { SiteData } from '../lib/site';
+
+interface Props {
+  site: SiteData;
+}
+
+const { site } = Astro.props;
+const { lang } = site;
+const logos = await Promise.all(
+  site.partners.map(async (partner) => {
+    if (partner.logo.format === 'svg') {
+      return { ...partner, src: partner.logo.src, width: partner.logo.width, height: partner.logo.height };
+    }
+    const image = await getImage({ src: partner.logo, height: 160, format: 'webp' });
+    return {
+      ...partner,
+      src: image.src,
+      width: Number(image.attributes.width),
+      height: Number(image.attributes.height),
+    };
+  }),
+);
+// The strip scrolls by half its length: each half needs enough logos to fill a wide screen.
+// Logos load eagerly (same few small files): lazy copies parked off to the side would appear blank as they slide in.
+const setsPerHalf = logos.length ? Math.ceil(12 / logos.length) : 0;
+const items = Array.from({ length: 2 * setsPerHalf }, (_, set) => logos.map((logo) => ({ ...logo, copy: set > 0 }))).flat();
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent(t(lang, 'partners.mailSubject'))}`;
+---
+
+<section class="sec" id="partner">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="kick">{t(lang, 'partners.kicker')}</div>
+        <h2 class="h2">{t(lang, 'partners.title')}<br /><span class="l">{t(lang, 'partners.titleAccent')}</span></h2>
+      </div>
+      <p class="lead" style="max-width:24rem">{t(lang, 'partners.lead')}</p>
+    </div>
+    {
+      items.length > 0 && (
+        <div class="tech solo rv">
+          <div class="mq">
+            <div class="mq-t">
+              {items.map((item) => {
+                const content = (
+                  <>
+                    <img
+                      src={item.src}
+                      alt={item.copy ? '' : item.name}
+                      width={item.width}
+                      height={item.height}
+                      loading="eager"
+                      fetchpriority="low"
+                      decoding="async"
+                    />
+                    <span class="mq-n" aria-hidden="true">
+                      {item.name}
+                    </span>
+                  </>
+                );
+                return item.link ? (
+                  <a
+                    class="mq-i"
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener"
+                    aria-hidden={item.copy ? 'true' : undefined}
+                    tabindex={item.copy ? -1 : undefined}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div class="mq-i" aria-hidden={item.copy ? 'true' : undefined}>
+                    {content}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )
+    }
+    <div class="pnote rv">
+      <span>{t(lang, 'partners.ctaText')}</span>
+      <a href={mailto}>{t(lang, 'partners.ctaLink')}</a>
+    </div>
+  </div>
+</section>

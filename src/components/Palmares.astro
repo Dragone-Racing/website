@@ -1,0 +1,94 @@
+---
+import '../styles/palmares.css';
+import { formatMonth, loc, plural, seasonLabel, t } from '../i18n/ui';
+import { surnames } from '../lib/races';
+import type { SiteData } from '../lib/site';
+
+interface Props {
+  site: SiteData;
+}
+
+const { site } = Astro.props;
+const { lang, stats } = site;
+const lead = t(lang, 'palmares.lead', {
+  wins: plural(stats.wins, lang, 'win'),
+  titles: plural(stats.titles, lang, 'title'),
+  podiums: plural(stats.podiums, lang, 'podium'),
+});
+const trophy = 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3';
+---
+
+<section class="sec" id="palmares">
+  <div class="ghost" aria-hidden="true">{t(lang, 'palmares.ghost')}</div>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="kick">{t(lang, 'palmares.kicker')}</div>
+        <h2 class="h2">{t(lang, 'palmares.title')}<br /><span class="l">{t(lang, 'palmares.titleAccent')}</span></h2>
+      </div>
+      <p class="lead" style="max-width:24rem">{lead}</p>
+    </div>
+    {
+      site.wins.length > 0 && (
+        <div class="wins">
+          {site.wins.map((honour) => {
+            const isTitle = honour.kind === 'title';
+            const car = isTitle ? honour.title.car : honour.race.car;
+            const drivers = isTitle ? honour.title.drivers : honour.race.drivers;
+            return (
+              <article class="win rv">
+                <svg class="tr ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={trophy} />
+                </svg>
+                {isTitle ? (
+                  <div class="big t">{t(lang, 'palmares.champions')}</div>
+                ) : (
+                  <div class="big">1°</div>
+                )}
+                <h3>{isTitle ? loc(honour.title.championship.name, lang) : honour.race.name}</h3>
+                <div class="meta">
+                  {isTitle
+                    ? `${seasonLabel(honour.title.season, lang)} · ${loc(honour.title.category, lang)}`
+                    : `${formatMonth(honour.race.date)} · ${t(lang, 'palmares.winners')}`}
+                  {car && (
+                    <>
+                      <br />
+                      <b>{car}</b>
+                    </>
+                  )}
+                  <br />
+                  {surnames(drivers)}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )
+    }
+    {
+      site.podiums.length > 0 && (
+        <div class="pods">
+          {site.podiums.map((race) => (
+            <article class="pod rv">
+              <span class="n">{race.position}°</span>
+              <div>
+                <h3>{race.name}</h3>
+                <div class="meta">
+                  {formatMonth(race.date)}
+                  {race.car && (
+                    <>
+                      {' · '}
+                      <b>{race.car}</b>
+                    </>
+                  )}
+                  <br />
+                  {surnames(race.drivers)}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>
