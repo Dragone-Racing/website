@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { emptyToUndefined } from './lib/schema-helpers';
-import { youtubeId } from './lib/url';
+import { isReelVideoPath, youtubeId } from './lib/url';
 
 // References between files (race -> drivers, race -> championship) are plain
 // strings resolved in src/lib/races.ts: a missing reference must fail the build.
@@ -91,7 +91,7 @@ const galleria = defineCollection({
         reel_youtube: opt(
           z.string().refine((url) => youtubeId(url) !== undefined, 'Link YouTube non riconosciuto'),
         ),
-        reel_video: opt(z.string().regex(/^\/media\/video\/.+\.(mp4|webm)$/, 'Video MP4 o WebM')),
+        reel_video: opt(z.string().refine(isReelVideoPath, 'Il reel deve essere un video MP4 o WebM caricato nel pannello')),
       })
       .refine((d) => !(d.reel_youtube && d.reel_video), {
         message: 'Compila solo uno dei due campi del reel',

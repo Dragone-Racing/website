@@ -30,3 +30,8 @@ export function youtubeId(url: string): string | undefined {
   }
   return id && YOUTUBE_ID.test(id) ? id : undefined;
 }
+
+/** A reel uploaded from the panel: an MP4 or WebM in /media/video/. Phones often name files in capitals (REEL.MP4). */
+export function isReelVideoPath(path: string): boolean {
+  return /^\/media\/video\/[^/]+\.(mp4|webm)$/i.test(path);
+}
