@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { parse } from 'yaml';
 
@@ -74,13 +75,40 @@ describe('key coverage check', () => {
   });
 });
 
+/**
+ * Content paths that do not match their entry: a missing file, or a file where a folder belongs.
+ * A missing collection folder is fine: deleting its last entry leaves no folder in Git, and the panel recreates it.
+ */
+function pathProblems(entries: Entry[], base: string): string[] {
+  return entries.flatMap((entry) => {
+    const full = join(base, entry.path);
+    if (!existsSync(full)) return entry.type === 'collection' ? [] : [`${entry.path} non esiste`];
+    return statSync(full).isDirectory() === (entry.type === 'collection') ? [] : [`${entry.path} è del tipo sbagliato`];
+  });
+}
+
+describe('content path check', () => {
+  it('accepts a collection whose last entry was deleted from the panel (Git drops the empty folder)', () => {
+    const base = mkdtempSync(join(tmpdir(), 'pages-'));
+    mkdirSync(join(base, 'src/content/gare'), { recursive: true });
+    writeFileSync(join(base, 'src/content/sito.yaml'), '');
+    const entries: Entry[] = [
+      { name: 'gare', type: 'collection', path: 'src/content/gare', fields: [] },
+      { name: 'partner', type: 'collection', path: 'src/content/partner', fields: [] },
+      { name: 'sito', type: 'file', path: 'src/content/sito.yaml', fields: [] },
+      { name: 'manca', type: 'file', path: 'src/content/manca.yaml', fields: [] },
+    ];
+    try {
+      expect(pathProblems(entries, base)).toEqual(['src/content/manca.yaml non esiste']);
+    } finally {
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('.pages.yml', () => {
   it('every content path exists, as a folder for collections and a file for files', () => {
-    for (const entry of readConfig().content) {
-      const full = join(root, entry.path);
-      expect(existsSync(full), entry.path).toBe(true);
-      expect(statSync(full).isDirectory(), entry.path).toBe(entry.type === 'collection');
-    }
+    expect(pathProblems(readConfig().content, root)).toEqual([]);
   });
 
   it('every media input folder exists', () => {
