@@ -122,6 +122,16 @@ describe('sortByDateDesc', () => {
     ]);
     expect(input).toEqual(copy);
   });
+
+  it('puts the lower car number first on the same date, whatever the file names', () => {
+    // Files created from the panel are named after the day they were entered, with -1, -2 on clashes.
+    const input = [
+      mk('2026-12-20-6-ore-di-daytona', '2026-12-15', { entry: '#522 Gold' }),
+      mk('2026-12-20-6-ore-di-daytona-1', '2026-12-15', { entry: '#305 Platinum' }),
+      mk('2026-12-19-6-ore-di-daytona', '2026-12-15'),
+    ];
+    expect(sortByDateDesc(input).map((r) => r.entry ?? '—')).toEqual(['#305 Platinum', '#522 Gold', '—']);
+  });
 });
 
 describe('resultRows and activeGroups', () => {

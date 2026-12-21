@@ -136,9 +136,19 @@ export function resolveTitles(
 }
 
 /** Newest first; on the same date, by id so two cars in one race keep a stable order. */
-export function sortByDateDesc<T extends { date: Date; id: string }>(items: T[]): T[] {
+/** The car number in "#305 Platinum"; entries without one go last. */
+function carNumber(entry: string | undefined): number {
+  const match = entry?.match(/#(\d+)/);
+  return match ? Number(match[1]) : Number.POSITIVE_INFINITY;
+}
+
+/** Newest first. On the same date the lower car number comes first (#305 before #522), then the file name. */
+export function sortByDateDesc<T extends { date: Date; id: string; entry?: string }>(items: T[]): T[] {
   return [...items].sort(
-    (a, b) => b.date.getTime() - a.date.getTime() || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
+    (a, b) =>
+      b.date.getTime() - a.date.getTime() ||
+      (carNumber(a.entry) === carNumber(b.entry) ? 0 : carNumber(a.entry) < carNumber(b.entry) ? -1 : 1) ||
+      (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
   );
 }
 
