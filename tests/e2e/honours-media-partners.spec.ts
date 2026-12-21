@@ -24,6 +24,22 @@ test.describe('palmarès', () => {
   });
 });
 
+test('a very long race name keeps every palmarès card inside the screen', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'only matters on a narrow screen');
+  await page.goto('/');
+  await page.evaluate(() => {
+    const long = 'NÜRBURGRINGNORDSCHLEIFE24HSIMRACINGENDURANCE';
+    document.querySelector('#palmares .win h3')!.textContent = long;
+    document.querySelector('#palmares .pod h3')!.textContent = long;
+  });
+  const spilled = await page.locator('#palmares .win, #palmares .pod').evaluateAll((cards) =>
+    cards
+      .filter((c) => c.getBoundingClientRect().right > window.innerWidth + 0.5 || c.scrollWidth > c.clientWidth + 0.5)
+      .map((c) => c.querySelector('h3')?.textContent),
+  );
+  expect(spilled).toEqual([]);
+});
+
 for (const path of ['/', '/en/']) {
   test(`champions label fits beside the trophy on ${path}`, async ({ page }) => {
     await page.goto(path);
