@@ -1,0 +1,11 @@
+nome: Danilo
+cognome: Magnani
+ruolo:
+  it: Co-proprietario · Pilota
+  en: Co-owner · Driver
+categorie:
+  - LMP2
+  - GT3
+ritratto: ../../assets/media/ritratto-danilo-magnani.jpg
+ordine: 2
+attivo: true

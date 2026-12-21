@@ -1,0 +1,9 @@
+nome: WEC-Xperience · Portimão
+data: 2026-07-15
+campionato: src/content/campionati/wec-xperience.yaml
+classe: Hypercar
+vettura: Ferrari 499P
+posizione: 3
+ritirato: false
+piloti:
+  - src/content/piloti/stefano-dragone.yaml

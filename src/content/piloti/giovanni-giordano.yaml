@@ -1,0 +1,11 @@
+nome: Giovanni
+cognome: Giordano
+ruolo:
+  it: Pilota
+  en: Driver
+categorie:
+  - LMP2
+  - GT3
+ritratto: ../../assets/media/ritratto-giovanni-giordano.jpg
+ordine: 3
+attivo: true

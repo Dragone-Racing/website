@@ -2,7 +2,11 @@ nome: Stefano
 cognome: Dragone
 ruolo:
   it: Fondatore · Pilota
-categorie: [Hypercar, LMP2, GT3]
-ritratto: ../../assets/media/segnaposto.jpg
+  en: Founder · Driver
+categorie:
+  - Hypercar
+  - LMP2
+  - GT3
+ritratto: ../../assets/media/ritratto-stefano-dragone.jpg
 ordine: 1
 attivo: true

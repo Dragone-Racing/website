@@ -1,34 +1,45 @@
 slogan:
-  it: Ancora ci rialziamo.
+  it: Ancora ci rialziamo. Un team italiano di simracing che corre l'endurance come una famiglia.
+  en: Still we rise. An Italian simracing team that races endurance like a family.
 chi_siamo:
   titolo:
     it: Guidati dalla passione.
+    en: Driven by passion.
   titolo_evidenza:
     it: Uniti come una famiglia.
+    en: United like a family.
   intro:
-    it: Intro.
+    it: "Dragone Racing è un team di simracing italiano, attivo su Le Mans Ultimate dal 2025. Non corriamo soltanto: cresciamo insieme."
+    en: Dragone Racing is a competitive Italian simracing team, active on Le Mans Ultimate since 2025. We don't just race, we grow together.
   paragrafi:
-    - it: Paragrafo.
+    - it: Nato dalla passione per il motorsport dei fondatori Stefano Dragone e Danilo Magnani, il team si è affermato in fretta come una realtà in forte crescita nel simracing italiano, soprattutto nelle gare endurance ad alta intensità.
+      en: Born from the pure motorsport passion of our founders, Stefano Dragone and Danilo Magnani, we quickly established ourselves as a rising reality in the Italian simracing scene, proving our pace and determination, especially in high-stakes endurance racing.
+    - it: "Cresciamo veloci, ma restiamo una famiglia affiatata in cui ogni pilota si sente a casa: un ambiente per allenarsi, correre e migliorare con concentrazione, divertimento e libertà. La nostra storia è appena iniziata."
+      en: "We are growing fast, but at our core we will always remain a close-knit family where every driver feels at home: a place to train, race and improve with focus, fun and complete freedom. Our story is just getting started."
 email: dragoneracing2025@gmail.com
 instagram: https://www.instagram.com/dragoneracing/
 foto_apertura:
-  - immagine: ../../assets/media/segnaposto.jpg
-    didascalia: Apertura 1
+  - immagine: ../../assets/media/ferrari-499p-305.jpg
+    didascalia: "Ferrari 499P · #305"
     alt:
-      it: Apertura 1
-  - immagine: ../../assets/media/segnaposto.jpg
-    didascalia: Apertura 2
+      it: "La Ferrari 499P #305 di Dragone Racing in pista"
+      en: "Dragone Racing's #305 Ferrari 499P on track"
+  - immagine: ../../assets/media/porsche-305-velocita.jpg
+    didascalia: "Porsche 911 GT3 R · #305"
     alt:
-      it: Apertura 2
-  - immagine: ../../assets/media/segnaposto.jpg
-    didascalia: Apertura 3
+      it: "La Porsche #305 in velocità"
+      en: "The #305 Porsche at speed"
+  - immagine: ../../assets/media/porsche-gt3r-lmgt3.jpg
+    didascalia: Porsche 911 GT3 R · LMGT3
     alt:
-      it: Apertura 3
+      it: La Porsche 911 GT3 R in pista
+      en: The Porsche 911 GT3 R on track
 foto_chi_siamo:
-  immagine: ../../assets/media/segnaposto.jpg
-  didascalia: Chi siamo
+  immagine: ../../assets/media/porsche-gt3r-le-mans.jpg
+  didascalia: Porsche 911 GT3 R · LMGT3
   alt:
-    it: Chi siamo
+    it: La Porsche 911 GT3 R di Dragone Racing in curva a Le Mans
+    en: Dragone Racing's Porsche 911 GT3 R cornering at Le Mans
 foto_unisciti:
-  immagine: ../../assets/media/segnaposto.jpg
+  immagine: ../../assets/media/hypercar-tramonto.jpg
 posto_libero: true

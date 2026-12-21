@@ -1,7 +1,11 @@
-campionato: src/content/campionati/wec.yaml
+campionato: src/content/campionati/elms-world-tour.yaml
 stagione: S11
 categoria:
   it: Squadre italiane
+  en: Italian teams
+vettura: Porsche 911 GT3 R EVO
 piloti:
   - src/content/piloti/stefano-dragone.yaml
+  - src/content/piloti/danilo-magnani.yaml
+  - src/content/piloti/giovanni-giordano.yaml
 data: 2026-06-15

@@ -1,0 +1,10 @@
+nome: 6 Ore del Qatar
+data: 2025-08-15
+campionato: src/content/campionati/wec.yaml
+classe: LMGT3
+vettura: BMW M4 EVO LMGT3
+posizione: 1
+ritirato: false
+piloti:
+  - src/content/piloti/stefano-dragone.yaml
+  - src/content/piloti/danilo-magnani.yaml

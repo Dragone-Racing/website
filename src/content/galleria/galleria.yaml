@@ -1,25 +1,31 @@
 foto:
-  - immagine: ../../assets/media/segnaposto.jpg
-    didascalia: Foto 1
+  - immagine: ../../assets/media/hypercar-uscita-curva.jpg
+    didascalia: "Hypercar · #305"
     alt:
-      it: Foto 1
-  - immagine: ../../assets/media/segnaposto.jpg
-    didascalia: Foto 2
+      it: "La Hypercar #305 in uscita di curva"
+      en: "The #305 Hypercar exiting a corner"
+  - immagine: ../../assets/media/porsche-affiancate.jpg
+    didascalia: Porsche 911 GT3 R · LMGT3
     alt:
-      it: Foto 2
-  - immagine: ../../assets/media/segnaposto.jpg
-    didascalia: Foto 3
+      it: Due Porsche Dragone Racing affiancate
+      en: Two Dragone Racing Porsches side by side
+  - immagine: ../../assets/media/hypercar-rettilineo.jpg
+    didascalia: "Hypercar · #305"
     alt:
-      it: Foto 3
-  - immagine: ../../assets/media/segnaposto.jpg
-    didascalia: Foto 4
+      it: "La Hypercar #305 sul rettilineo"
+      en: "The #305 Hypercar on the straight"
+  - immagine: ../../assets/media/porsche-box.jpg
+    didascalia: "Porsche · #305"
     alt:
-      it: Foto 4
-  - immagine: ../../assets/media/segnaposto.jpg
-    didascalia: Foto 5
+      it: "La Porsche #305 davanti ai box"
+      en: "The #305 Porsche in front of the pits"
+  - immagine: ../../assets/media/hypercar-tramonto.jpg
+    didascalia: "Hypercar · #305"
     alt:
-      it: Foto 5
-  - immagine: ../../assets/media/segnaposto.jpg
-    didascalia: Foto 6
+      it: "La Hypercar #305 al tramonto"
+      en: "The #305 Hypercar at sunset"
+  - immagine: ../../assets/media/porsche-305-velocita.jpg
+    didascalia: "Porsche · #305"
     alt:
-      it: Foto 6
+      it: "La Porsche #305 in velocità"
+      en: "The #305 Porsche at speed"

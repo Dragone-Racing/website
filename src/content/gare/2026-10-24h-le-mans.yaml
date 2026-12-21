@@ -1,0 +1,7 @@
+nome: 24 Ore di Le Mans
+data: 2026-10-25
+campionato: src/content/campionati/evento-speciale.yaml
+classe: LMGT3
+posizione: 10
+ritirato: false
+piloti: []

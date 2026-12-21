@@ -1,0 +1,11 @@
+nome: Francesco
+cognome: Bruschi
+ruolo:
+  it: Pilota
+  en: Driver
+categorie:
+  - Hypercar
+  - GT3
+ritratto: ../../assets/media/ritratto-francesco-bruschi.jpg
+ordine: 6
+attivo: true

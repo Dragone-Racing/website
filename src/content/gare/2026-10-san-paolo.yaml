@@ -1,0 +1,11 @@
+nome: 6 Ore di San Paolo
+data: 2026-10-10
+campionato: src/content/campionati/wec.yaml
+stagione: S13
+classe: LMGT3
+vettura: Porsche 911 GT3 R EVO
+posizione: 2
+ritirato: false
+piloti:
+  - src/content/piloti/stefano-dragone.yaml
+  - src/content/piloti/danilo-magnani.yaml

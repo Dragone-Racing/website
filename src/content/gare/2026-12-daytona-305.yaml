@@ -3,9 +3,10 @@ data: 2026-12-15
 campionato: src/content/campionati/wec.yaml
 stagione: S13
 classe: LMGT3
-numero: '#305 Platinum'
+numero: "#305 Platinum"
 vettura: Porsche 911 GT3 R EVO
 posizione: 2
 ritirato: false
 piloti:
   - src/content/piloti/stefano-dragone.yaml
+  - src/content/piloti/danilo-magnani.yaml

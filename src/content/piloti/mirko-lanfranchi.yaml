@@ -1,0 +1,10 @@
+nome: Mirko
+cognome: Lanfranchi
+ruolo:
+  it: Pilota
+  en: Driver
+categorie:
+  - GT3
+ritratto: ../../assets/media/ritratto-mirko-lanfranchi.jpg
+ordine: 5
+attivo: true

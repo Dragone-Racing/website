@@ -1,0 +1,10 @@
+nome: Francesco
+cognome: Borelli
+ruolo:
+  it: Stratega · Pilota Academy
+  en: Strategist · Academy driver
+categorie:
+  - GT3
+ritratto: ../../assets/media/ritratto-francesco-borelli.jpg
+ordine: 4
+attivo: true
