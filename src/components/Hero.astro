@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import '../styles/hero.css';
+import { loc, t } from '../i18n/ui';
+import type { Honour } from '../lib/races';
+import type { SiteData } from '../lib/site';
+import ReelDialog from './ReelDialog.astro';
+
+interface Props {
+  site: SiteData;
+}
+
+const { site } = Astro.props;
+const { lang } = site;
+
+function tickerItem(h: Honour): { badge: string; text: string } {
+  if (h.kind === 'title') {
+    return {
+      badge: t(lang, 'palmares.champions'),
+      text: `${loc(h.title.championship.name, lang)} · ${loc(h.title.category, lang)}`,
+    };
+  }
+  const { race } = h;
+  const championship = race.championship
+    ? [loc(race.championship.name, lang), race.season].filter(Boolean).join(' ')
+    : '';
+  return { badge: `P${race.position}`, text: [race.name, championship].filter(Boolean).join(' · ') };
+}
+const ticker = site.ticker.map(tickerItem);
+---
+
+<section class="hero" aria-label="Dragone Racing">
+  {
+    site.heroSlides.map((slide, i) => (
+      <Image
+        class={`sl s${i + 1}`}
+        src={slide.image}
+        alt={slide.alt}
+        widths={[800, 1400, 2048]}
+        sizes="100vw"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : undefined}
+      />
+    ))
+  }
+  <div class="shade"></div>
+  <div class="hero-in">
+    <div class="wrap">
+      <div>
+        <div class="kick"><i class="dot"></i>{t(lang, 'hero.kicker')}</div>
+        <h1>Dragone<br /><span class="o">Racing</span></h1>
+        <p class="hero-p">{site.slogan}</p>
+        <div class="hero-b">
+          <a class="btn btn-lime" href="#unisciti">{t(lang, 'hero.cta')}</a>
+          {
+            site.reel && (
+              <button type="button" class="btn btn-ghost" data-reel-open aria-haspopup="dialog">
+                <span class="play">
+                  <svg viewBox="0 0 10 10" aria-hidden="true">
+                    <path d="M2 1 L9 5 L2 9 Z" fill="currentColor" />
+                  </svg>
+                </span>
+                {t(lang, 'hero.reel')}
+              </button>
+            )
+          }
+        </div>
+      </div>
+      <div class="hero-side" aria-hidden="true">
+        <div class="caps">{site.heroSlides.map((slide, i) => <span class={`c${i + 1}`}>{slide.caption}</span>)}</div>
+        <div class="bars"><i><b class="b1"></b></i><i><b class="b2"></b></i><i><b class="b3"></b></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="track">
+      {ticker.map((item) => <span><b>{item.badge}</b>{item.text}</span>)}
+      {ticker.map((item) => <span aria-hidden="true"><b>{item.badge}</b>{item.text}</span>)}
+    </div>
+  </div>
+</section>
+{site.reel && <ReelDialog site={site} />}

@@ -1,0 +1,24 @@
+---
+import '../styles/reel.css';
+import { t } from '../i18n/ui';
+import type { SiteData } from '../lib/site';
+
+interface Props {
+  site: SiteData;
+}
+
+const { site } = Astro.props;
+const reel = site.reel!;
+const src =
+  reel.kind === 'youtube' ? `https://www.youtube-nocookie.com/embed/${reel.id}?autoplay=1&rel=0` : reel.src;
+---
+
+<dialog class="reel" id="reel" aria-label={t(site.lang, 'hero.reel')} data-kind={reel.kind} data-src={src}>
+  <button type="button" class="reel-x" data-reel-close aria-label={t(site.lang, 'hero.reelClose')}>
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+  </button>
+  <div class="reel-frame"></div>
+</dialog>
+<script>
+  import '../scripts/reel';
+</script>

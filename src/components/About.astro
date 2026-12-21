@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import '../styles/about.css';
+import { loc, t } from '../i18n/ui';
+import type { SiteData } from '../lib/site';
+
+interface Props {
+  site: SiteData;
+}
+
+const { site } = Astro.props;
+const { lang, about, stats } = site;
+const onlyTitle = site.titles.length === 1 ? site.titles[0] : undefined;
+---
+
+<section class="sec" id="chi-siamo">
+  <div class="wrap about">
+    <div class="about-txt rv">
+      <div class="kick">{t(lang, 'about.kicker')}</div>
+      <h2 class="h2">{about.title}<br /><span class="l">{about.titleAccent}</span></h2>
+      <p class="lead big">{about.intro}</p>
+      {about.paragraphs.map((p, i) => <p class="lead" style={i === 0 ? 'margin-top:1.4rem' : undefined}>{p}</p>)}
+      <ul class="pillars">
+        <li><span>{t(lang, 'about.platform')}</span><b>Le Mans Ultimate</b></li>
+        <li><span>{t(lang, 'about.number')}</span><b>#305</b></li>
+        <li><span>{t(lang, 'about.specialty')}</span><b>Endurance</b></li>
+      </ul>
+    </div>
+    <figure class="about-img rv">
+      <Image
+        src={about.photo.image}
+        alt={about.photo.alt}
+        widths={[1200, 2048]}
+        sizes="(max-width: 900px) 100vw, 1800px"
+      />
+      <figcaption>{about.photo.caption}</figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <div class="stats rv">
+      <div><b>{stats.podiums}</b><span>{t(lang, 'stats.podiums')}</span></div>
+      <div><b>{stats.wins}</b><span>{t(lang, 'stats.wins')}</span></div>
+      <div>
+        <b>{stats.titles}</b>
+        {
+          onlyTitle ? (
+            <span>
+              {t(lang, 'stats.titleOne', { championship: loc(onlyTitle.championship.name, lang) })}
+              <br />
+              {loc(onlyTitle.category, lang)}
+            </span>
+          ) : (
+            <span>{t(lang, 'stats.titles')}</span>
+          )
+        }
+      </div>
+      <div><b>#305</b><span>{t(lang, 'stats.number')}</span></div>
+    </div>
+  </div>
+</section>
