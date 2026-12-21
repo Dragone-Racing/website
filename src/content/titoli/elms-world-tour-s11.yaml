@@ -1,0 +1,7 @@
+campionato: src/content/campionati/wec.yaml
+stagione: S11
+categoria:
+  it: Squadre italiane
+piloti:
+  - src/content/piloti/stefano-dragone.yaml
+data: 2026-06-15

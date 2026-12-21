@@ -1,1 +1,5 @@
-<html lang="it"><body><h1>Dragone Racing</h1></body></html>
+---
+import { loadSite } from '../lib/site';
+const site = await loadSite('it');
+---
+<html lang="it"><body><h1>Dragone Racing</h1><p id="podi">{site.stats.podiums}</p></body></html>

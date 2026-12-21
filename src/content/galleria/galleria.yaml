@@ -1,0 +1,25 @@
+foto:
+  - immagine: ../../assets/media/segnaposto.jpg
+    didascalia: Foto 1
+    alt:
+      it: Foto 1
+  - immagine: ../../assets/media/segnaposto.jpg
+    didascalia: Foto 2
+    alt:
+      it: Foto 2
+  - immagine: ../../assets/media/segnaposto.jpg
+    didascalia: Foto 3
+    alt:
+      it: Foto 3
+  - immagine: ../../assets/media/segnaposto.jpg
+    didascalia: Foto 4
+    alt:
+      it: Foto 4
+  - immagine: ../../assets/media/segnaposto.jpg
+    didascalia: Foto 5
+    alt:
+      it: Foto 5
+  - immagine: ../../assets/media/segnaposto.jpg
+    didascalia: Foto 6
+    alt:
+      it: Foto 6

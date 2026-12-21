@@ -1,0 +1,34 @@
+slogan:
+  it: Ancora ci rialziamo.
+chi_siamo:
+  titolo:
+    it: Guidati dalla passione.
+  titolo_evidenza:
+    it: Uniti come una famiglia.
+  intro:
+    it: Intro.
+  paragrafi:
+    - it: Paragrafo.
+email: dragoneracing2025@gmail.com
+instagram: https://www.instagram.com/dragoneracing/
+foto_apertura:
+  - immagine: ../../assets/media/segnaposto.jpg
+    didascalia: Apertura 1
+    alt:
+      it: Apertura 1
+  - immagine: ../../assets/media/segnaposto.jpg
+    didascalia: Apertura 2
+    alt:
+      it: Apertura 2
+  - immagine: ../../assets/media/segnaposto.jpg
+    didascalia: Apertura 3
+    alt:
+      it: Apertura 3
+foto_chi_siamo:
+  immagine: ../../assets/media/segnaposto.jpg
+  didascalia: Chi siamo
+  alt:
+    it: Chi siamo
+foto_unisciti:
+  immagine: ../../assets/media/segnaposto.jpg
+posto_libero: true
