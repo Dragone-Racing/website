@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import { t } from '../i18n/ui';
+import type { SiteData } from '../lib/site';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props {
+  site: SiteData;
+}
+
+const { lang } = Astro.props.site;
+const links = [
+  ['#chi-siamo', t(lang, 'nav.about')],
+  ['#piloti', t(lang, 'nav.drivers')],
+  ['#risultati', t(lang, 'nav.results')],
+  ['#palmares', t(lang, 'nav.palmares')],
+  ['#media', t(lang, 'nav.media')],
+  ['#partner', t(lang, 'nav.partners')],
+] as const;
+---
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <Image src={logo} alt="" width={96} height={96} loading="eager" />
+      <span>DRAGONE<br />RACING</span>
+    </a>
+    <nav class="menu" aria-label={t(lang, 'nav.mainLabel')}>
+      {links.map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
+    <div class="nav-r">
+      <LangSwitch lang={lang} class="lang" />
+      <a class="cta-s" href="#unisciti">{t(lang, 'nav.join')}</a>
+      <button
+        class="burger"
+        id="burger"
+        aria-label={t(lang, 'nav.menuOpen')}
+        aria-expanded="false"
+        data-label-open={t(lang, 'nav.menuOpen')}
+        data-label-close={t(lang, 'nav.menuClose')}
+      >
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<nav class="drawer" aria-label={t(lang, 'nav.mobileLabel')}>
+  {links.map(([href, label]) => <a href={href}>{label}</a>)}
+  <a href="#unisciti" style="color:var(--lime)">{t(lang, 'nav.join')}</a>
+</nav>

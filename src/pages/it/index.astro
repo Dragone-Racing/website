@@ -1,0 +1,20 @@
+---
+import { withBase } from '../../lib/url';
+
+// The old Italian address: the Italian site now lives at the root.
+const target = withBase('', import.meta.env.BASE_URL);
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={new URL(target, Astro.site).href} />
+    <meta name="robots" content="noindex" />
+    <title>Dragone Racing</title>
+  </head>
+  <body>
+    <a href={target}>Dragone Racing</a>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+---
+import { t } from '../i18n/ui';
+import type { SiteData } from '../lib/site';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props {
+  site: SiteData;
+}
+
+const { site } = Astro.props;
+const { lang } = site;
+const year = new Date().getFullYear();
+---
+
+<footer id="contatti">
+  <div class="flime">
+    <div class="wrap">
+      <div class="fl-word" aria-hidden="true">Dragone Racing</div>
+      <div class="fl-grid">
+        <p class="fl-claim">{t(lang, 'footer.claim')}</p>
+        <div class="fcol">
+          <h4>{t(lang, 'footer.explore')}</h4>
+          <ul>
+            <li><a href="#chi-siamo">{t(lang, 'nav.about')}</a></li>
+            <li><a href="#piloti">{t(lang, 'nav.drivers')}</a></li>
+            <li><a href="#risultati">{t(lang, 'nav.results')}</a></li>
+            <li><a href="#palmares">{t(lang, 'nav.palmares')}</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h4>{t(lang, 'footer.contacts')}</h4>
+          <ul>
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a href={site.instagram} target="_blank" rel="noopener">Instagram · {site.instagramHandle}</a></li>
+            <li><a href="#unisciti">{t(lang, 'footer.joinTeam')}</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h4>{t(lang, 'footer.partners')}</h4>
+          <ul>
+            {
+              site.partners.map((p) => (
+                <li>
+                  {p.link ? (
+                    <a href={p.link} target="_blank" rel="noopener">
+                      {p.name}
+                    </a>
+                  ) : (
+                    <a href="#partner">{p.name}</a>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="fbar">
+        <span>© {year} Dragone Racing</span>
+        <LangSwitch lang={lang} />
+        <a href="#top">{t(lang, 'footer.top')}</a>
+      </div>
+    </div>
+  </div>
+</footer>
