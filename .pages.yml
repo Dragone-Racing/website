@@ -1,0 +1,330 @@
+# Pannello di modifica dei contenuti (https://pagescms.org).
+# Ogni salvataggio fa un commit su main; GitHub Actions ricostruisce e pubblica il sito.
+
+media:
+  - name: immagini
+    label: Immagini
+    input: src/assets/media
+    output: ../../assets/media
+    extensions: [jpg, jpeg, png, webp, svg]
+  - name: video
+    label: Video
+    input: public/media/video
+    output: /media/video
+    extensions: [mp4, webm]
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: gare
+    label: Gare
+    type: collection
+    path: src/content/gare
+    format: yaml
+    filename: '{year}-{month}-{day}-{primary}.yaml'
+    view:
+      fields: [nome, data, posizione]
+      primary: nome
+      sort: [data, nome]
+      default: { sort: data, order: desc }
+    fields:
+      - name: nome
+        label: Nome gara
+        type: string
+        required: true
+        description: &stato "Dopo il salvataggio il sito si aggiorna in circa 3 minuti. [Stato della pubblicazione](https://github.com/Dragone-Racing/website/actions/workflows/deploy.yml)"
+      - name: data
+        label: Data
+        type: date
+        required: true
+        description: Il sito mostra solo mese e anno. Se non sai il giorno, metti il 1°.
+      - name: campionato
+        label: Campionato
+        type: reference
+        options: { collection: campionati, label: '{fields.nome.it}' }
+        description: Lascia vuoto per un evento fuori campionato. La gara comparirà solo nella linguetta "Tutte".
+      - name: stagione
+        label: Stagione
+        type: string
+        description: Es. S13. Lascia vuoto se il campionato non ha stagioni.
+      - name: classe
+        label: Classe
+        type: select
+        required: true
+        options: { values: [LMGT3, LMP2, Hypercar] }
+      - name: numero
+        label: Numero
+        type: string
+        description: 'Es. #305 Platinum. Inizia sempre con # e il numero. Lascia vuoto se non serve.'
+      - name: vettura
+        label: Vettura
+        type: string
+        description: Es. Porsche 911 GT3 R EVO
+      - name: posizione
+        label: Posizione
+        type: number
+        options: { min: 1, max: 99 }
+        description: Posizione di arrivo nella classe. Lascia vuoto se ritirato.
+      - name: ritirato
+        label: Ritirato (DNF)
+        type: boolean
+        default: false
+        description: Attiva solo se la vettura non ha finito la gara, e lascia vuota la posizione.
+      - name: piloti
+        label: Piloti
+        type: reference
+        options:
+          collection: piloti
+          multiple: true
+          search: 'nome, cognome'
+          label: '{fields.nome} {fields.cognome}'
+        description: Lascia vuoto se l'equipaggio non è noto, il sito mostra "—".
+
+  - name: piloti
+    label: Piloti
+    type: collection
+    path: src/content/piloti
+    format: yaml
+    filename: '{fields.nome}-{fields.cognome}.yaml'
+    view:
+      fields: [nome, cognome, ruolo.it, attivo]
+      primary: cognome
+      sort: [ordine, cognome]
+      default: { sort: ordine, order: asc }
+    fields:
+      - name: nome
+        label: Nome
+        type: string
+        required: true
+        description: *stato
+      - name: cognome
+        label: Cognome
+        type: string
+        required: true
+      - name: ruolo
+        label: Ruolo
+        type: object
+        description: Es. Fondatore · Pilota
+        fields: &testo_breve
+          - { name: it, label: Italiano, type: string, required: true }
+          - name: en
+            label: English
+            type: string
+            description: &inglese Se lo lasci vuoto, il sito inglese mostra il testo italiano.
+      - name: categorie
+        label: Categorie
+        type: select
+        required: true
+        options: { values: [Hypercar, LMP2, GT3], multiple: true, min: 1 }
+      - name: ritratto
+        label: Ritratto
+        type: image
+        required: true
+        options: { media: immagini }
+        description: Ritratto illustrato verticale, 600×800 o più, con sfondo scuro.
+      - name: ordine
+        label: Ordine
+        type: number
+        required: true
+        description: Posizione nell'elenco dei piloti, 1 in alto.
+      - name: attivo
+        label: Attivo
+        type: boolean
+        default: true
+        description: Spegni per togliere il pilota dal sito senza cancellarlo. Le gare passate continuano a citarlo; non cancellare un pilota che compare in una gara.
+
+  - name: titoli
+    label: Titoli
+    type: collection
+    path: src/content/titoli
+    format: yaml
+    filename: '{year}-{month}-{day}-{primary}.yaml'
+    view:
+      fields: [stagione, categoria.it, data]
+      primary: stagione
+      default: { sort: data, order: desc }
+    fields:
+      - name: campionato
+        label: Campionato
+        type: reference
+        required: true
+        options: { collection: campionati, label: '{fields.nome.it}' }
+        description: *stato
+      - name: stagione
+        label: Stagione
+        type: string
+        required: true
+        description: Es. S11. Sul sito diventa "Stagione 11".
+      - name: categoria
+        label: Categoria
+        type: object
+        description: Es. Squadre italiane
+        fields: *testo_breve
+      - name: vettura
+        label: Vettura
+        type: string
+      - name: piloti
+        label: Piloti
+        type: reference
+        options:
+          collection: piloti
+          multiple: true
+          search: 'nome, cognome'
+          label: '{fields.nome} {fields.cognome}'
+      - name: data
+        label: Data
+        type: date
+        required: true
+        description: Giorno della conquista del titolo, serve a ordinare il palmarès. Se non lo sai, metti il 1° del mese.
+
+  - name: partner
+    label: Partner
+    type: collection
+    path: src/content/partner
+    format: yaml
+    filename: '{primary}.yaml'
+    view:
+      fields: [nome, ordine]
+      primary: nome
+      sort: [ordine, nome]
+      default: { sort: ordine, order: asc }
+    fields:
+      - name: nome
+        label: Nome
+        type: string
+        required: true
+        description: *stato
+      - name: link
+        label: Sito
+        type: string
+        description: Indirizzo completo, es. https://www.mylmu.app/. Lascia vuoto se il partner non ha un sito.
+      - name: logo
+        label: Logo
+        type: image
+        required: true
+        options: { media: immagini }
+        description: Solo PNG, SVG o WebP con sfondo trasparente, perché sul sito il logo diventa bianco.
+      - name: ordine
+        label: Ordine
+        type: number
+        required: true
+        description: Posizione nella striscia dei partner, 1 per primo.
+
+  - name: galleria
+    label: Galleria e video
+    type: file
+    path: src/content/galleria/galleria.yaml
+    format: yaml
+    fields:
+      - name: foto
+        label: Foto (esattamente 6)
+        type: object
+        list: { min: 6, max: 6 }
+        description: *stato
+        fields: &foto
+          - name: immagine
+            label: Immagine
+            type: image
+            required: true
+            options: { media: immagini }
+            description: Foto orizzontale. Nella galleria la 1ª, la 2ª e la 5ª sono le più grandi.
+          - name: didascalia
+            label: Didascalia
+            type: string
+            required: true
+            description: 'Es. Hypercar · #305'
+          - name: alt
+            label: Descrizione per chi non vede
+            type: object
+            description: Cosa si vede nella foto, in una frase.
+            fields: *testo_breve
+      - name: reel_youtube
+        label: Reel da YouTube
+        type: string
+        description: Link del video del team, es. https://youtu.be/... Con un video compare il bottone del reel nell'apertura. Compila solo uno dei due campi del reel.
+      - name: reel_video
+        label: Reel caricato qui
+        type: file
+        options: { media: video }
+        description: In alternativa a YouTube, un file MP4 o WebM. Compila solo uno dei due campi del reel.
+
+  - name: impostazioni
+    label: Impostazioni del sito
+    type: file
+    path: src/content/impostazioni/sito.yaml
+    format: yaml
+    fields:
+      - name: slogan
+        label: Slogan dell'apertura
+        type: object
+        description: *stato
+        fields: &testo_lungo
+          - { name: it, label: Italiano, type: text, required: true }
+          - { name: en, label: English, type: text, description: *inglese }
+      - name: chi_siamo
+        label: Chi siamo
+        type: object
+        fields:
+          - { name: titolo, label: Titolo, type: object, fields: *testo_breve }
+          - { name: titolo_evidenza, label: Titolo in evidenza (verde), type: object, fields: *testo_breve }
+          - { name: intro, label: Introduzione, type: object, fields: *testo_lungo }
+          - name: paragrafi
+            label: Paragrafi
+            type: object
+            list: { min: 1 }
+            fields: *testo_lungo
+      - name: email
+        label: Email del team
+        type: string
+        required: true
+      - name: instagram
+        label: Profilo Instagram
+        type: string
+        required: true
+        description: Indirizzo completo, es. https://www.instagram.com/dragoneracing/
+      - name: foto_apertura
+        label: Foto dell'apertura (esattamente 3)
+        type: object
+        list: { min: 3, max: 3 }
+        fields: *foto
+      - name: foto_chi_siamo
+        label: Foto di "Chi siamo"
+        type: object
+        fields: *foto
+      - name: foto_unisciti
+        label: Foto di "Unisciti"
+        type: object
+        fields:
+          - { name: immagine, label: Immagine, type: image, required: true, options: { media: immagini } }
+      - name: posto_libero
+        label: Mostra "Posto libero"
+        type: boolean
+        default: true
+        description: Mostra "Posto libero" in fondo all'elenco piloti, con l'invito a candidarsi.
+
+  - name: campionati
+    label: Campionati
+    type: collection
+    path: src/content/campionati
+    format: yaml
+    filename: 'campionato-{year}{month}{day}-{hour}{minute}{second}.yaml'
+    view:
+      fields: [nome.it, filtro]
+    fields:
+      - name: nome
+        label: Nome
+        type: object
+        description: *stato
+        fields: *testo_breve
+      - name: filtro
+        label: Linguetta nei risultati
+        type: select
+        required: true
+        options:
+          values:
+            - { value: wec, label: WEC }
+            - { value: elms, label: ELMS }
+            - { value: speciali, label: Eventi speciali }
+        description: La linguetta della tabella Risultati in cui compaiono le gare di questo campionato.
