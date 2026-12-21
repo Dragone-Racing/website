@@ -12,6 +12,25 @@ const CONTENT_ERROR = /ContentError: (.+)$/;
 const TYPE_ERROR = / - error /;
 const TEST_FAILED = /^\s*FAIL\s/;
 const FALLBACK_LINES = 15;
+const SCHEMA_MISMATCH = /^(\S+) → (\S+) data does not match collection schema\.$/;
+
+/** Astro's "gare → 2026-11-imola data does not match collection schema." in the panel's words. */
+const INVALID: Record<string, (id: string) => string> = {
+  gare: (id) => `La gara «${id}» non è valida:`,
+  piloti: (id) => `Il pilota «${id}» non è valido:`,
+  titoli: (id) => `Il titolo «${id}» non è valido:`,
+  partner: (id) => `Il partner «${id}» non è valido:`,
+  campionati: (id) => `Il campionato «${id}» non è valido:`,
+  galleria: () => 'La galleria non è valida:',
+  impostazioni: () => 'Le impostazioni non sono valide:',
+};
+
+function astroMessage(message: string): string {
+  const mismatch = message.match(SCHEMA_MISMATCH);
+  if (!mismatch) return message;
+  const [, collection, id] = mismatch;
+  return INVALID[collection]?.(id) ?? `Il contenuto «${collection}/${id}» non è valido:`;
+}
 
 export function buildErrors(log: string): string {
   const lines = log.split('\n').map((line) => line.replace(ANSI, '').replace(TIMESTAMP, '').trimEnd());
@@ -21,7 +40,7 @@ export function buildErrors(log: string): string {
     const line = lines[i];
     const astro = line.match(ASTRO_ERROR);
     if (astro) {
-      found.push(astro[1]);
+      found.push(astroMessage(astro[1]));
       for (let j = i + 1; j < lines.length && !ASTRO_DETAIL_END.test(lines[j]); j++) {
         if (lines[j].trim() === '') continue;
         if (!/^\s/.test(lines[j])) break;

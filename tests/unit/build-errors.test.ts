@@ -22,8 +22,8 @@ describe('buildErrors', () => {
       '22:06:30 [content] Syncing content',
       `${esc}[31m[InvalidContentEntryDataError]${esc}[39m gare → 2026-11-imola data does not match collection schema.`,
       '',
-      '  ****: Indica la posizione oppure "Ritirato", non entrambi e non nessuno dei due',
-      '  **numero**: Scrivi il numero così: #305 Platinum',
+      '  **risultato**: Scegli il risultato: una posizione oppure Ritirato (DNF)',
+      '  ****: Regola sull\'intera scheda',
       '',
       '  Hint:',
       '    See https://docs.astro.build/en/guides/content-collections/ for more information on content schemas.',
@@ -32,11 +32,24 @@ describe('buildErrors', () => {
     ].join('\n');
     expect(buildErrors(log)).toBe(
       [
-        'gare → 2026-11-imola data does not match collection schema.',
-        'Indica la posizione oppure "Ritirato", non entrambi e non nessuno dei due',
-        'numero: Scrivi il numero così: #305 Platinum',
+        'La gara «2026-11-imola» non è valida:',
+        'risultato: Scegli il risultato: una posizione oppure Ritirato (DNF)',
+        "Regola sull'intera scheda",
       ].join('\n'),
     );
+  });
+
+  it('names every kind of content in Italian', () => {
+    const line = (collection: string) => `[InvalidContentEntryDataError] ${collection} → x data does not match collection schema.`;
+    expect(['piloti', 'titoli', 'partner', 'campionati', 'galleria', 'impostazioni', 'altro'].map((c) => buildErrors(line(c)))).toEqual([
+      'Il pilota «x» non è valido:',
+      'Il titolo «x» non è valido:',
+      'Il partner «x» non è valido:',
+      'Il campionato «x» non è valido:',
+      'La galleria non è valida:',
+      'Le impostazioni non sono valide:',
+      'Il contenuto «altro/x» non è valido:',
+    ]);
   });
 
   it('names a missing image', () => {
