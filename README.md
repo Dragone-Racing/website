@@ -52,7 +52,7 @@ npm run test:e2e     # test nel browser (la prima volta: npx playwright install 
 npm run check        # controllo dei tipi
 ```
 
-Variabili usate dalla build: `SITE_URL` (dominio), `SITE_BASE` (percorso di base, es. `/website/`), `PUBLIC_NOINDEX` (`true` per non farsi indicizzare: ogni pagina ha `noindex` e non si pubblica la sitemap; la pubblicazione su GitHub Pages lo usa finché il sito resta all'indirizzo provvisorio).
+Variabili usate dalla build: `SITE_URL` (dominio), `SITE_BASE` (percorso di base, es. `/website/`), `PUBLIC_NOINDEX` (`true` per non farsi indicizzare: ogni pagina ha `noindex` e non si pubblica la sitemap; la pubblicazione lo usa finché il sito non è approvato).
 
 ## Struttura del progetto
 

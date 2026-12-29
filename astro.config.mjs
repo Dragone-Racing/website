@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// PUBLIC_NOINDEX=true (provisional address): every page says noindex, so no sitemap either.
+// PUBLIC_NOINDEX=true (site not approved yet): every page says noindex, so no sitemap either.
 const noindex = process.env.PUBLIC_NOINDEX === 'true';
 
 export default defineConfig({

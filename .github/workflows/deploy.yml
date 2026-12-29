@@ -35,8 +35,8 @@ jobs:
       - id: build
         run: set -o pipefail; npm run build 2>&1 | tee -a build.log
         env:
-          SITE_URL: https://dragone-racing.github.io
-          SITE_BASE: /website/
+          SITE_URL: https://dragoneracing.com
+          SITE_BASE: /
           PUBLIC_NOINDEX: 'true'
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
