@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { parse } from 'yaml';
 
-// The published site stays out of search engines until the domain switch.
+// The published site can be found on search engines; PUBLIC_NOINDEX=true keeps a build out of them.
 
 const root = resolve(import.meta.dirname, '../..');
 
@@ -37,10 +37,8 @@ function build(env: Record<string, string>): { out: string; files: string[] } {
 const robotsMeta = /<meta name="robots" content="noindex"\s*\/?>/g;
 
 describe('search engines', () => {
-  it('the published site asks not to be indexed on every page and offers no sitemap', () => {
-    const env = publishedEnv();
-    expect(env.PUBLIC_NOINDEX).toBe('true');
-    const { out, files } = build(env);
+  it('with PUBLIC_NOINDEX every page asks not to be indexed and there is no sitemap', () => {
+    const { out, files } = build({ ...publishedEnv(), PUBLIC_NOINDEX: 'true' });
     try {
       const pages = files.filter((f) => f.endsWith('.html'));
       expect(pages.sort()).toEqual(['en/index.html', 'index.html', 'it/index.html']);
@@ -54,11 +52,12 @@ describe('search engines', () => {
     }
   });
 
-  it('on the real domain the pages can be indexed and robots.txt lists the sitemap', () => {
-    const { out } = build({ SITE_URL: 'https://dragoneracing.com', SITE_BASE: '/' });
+  it('the published site can be indexed, old Italian address included, and robots.txt lists the sitemap', () => {
+    const { out } = build(publishedEnv());
     try {
-      expect(readFileSync(join(out, 'index.html'), 'utf8')).not.toMatch(robotsMeta);
-      expect(readFileSync(join(out, 'en/index.html'), 'utf8')).not.toMatch(robotsMeta);
+      for (const page of ['index.html', 'en/index.html', 'it/index.html']) {
+        expect(readFileSync(join(out, page), 'utf8'), page).not.toMatch(robotsMeta);
+      }
       expect(existsSync(join(out, 'sitemap-index.xml'))).toBe(true);
       expect(readFileSync(join(out, 'robots.txt'), 'utf8')).toContain('Sitemap: https://dragoneracing.com/sitemap-index.xml');
     } finally {

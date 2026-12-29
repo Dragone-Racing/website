@@ -37,7 +37,6 @@ jobs:
         env:
           SITE_URL: https://dragoneracing.com
           SITE_BASE: /
-          PUBLIC_NOINDEX: 'true'
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
