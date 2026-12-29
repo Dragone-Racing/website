@@ -34,3 +34,6 @@
 @media (max-width:820px){.hero-side{display:none}}
 button.btn{border:0;font-family:inherit;color:inherit;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.sl,.caps span,.bars b,.track,.dot{animation:none}}
+/* Slides 2 and 3 are fetched by the script: without it the opening stays on the first. */
+html:not(.js) :is(.s2,.s3,.c2,.c3){display:none}
+html:not(.js) :is(.s1,.c1){animation:none}

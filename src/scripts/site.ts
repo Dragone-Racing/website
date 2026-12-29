@@ -54,3 +54,19 @@ document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((a) =>
     location.href = a.href.split('#')[0] + location.hash;
   }),
 );
+
+// Opening slides after the first: fetched once the page has loaded, never with reduced motion.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+function loadDeferred() {
+  if (still.matches || document.readyState !== 'complete') return;
+  document.querySelectorAll<HTMLElement>('picture > [data-srcset], picture > [data-src]').forEach((el) => {
+    const { srcset, src } = el.dataset;
+    if (srcset) el.setAttribute('srcset', srcset);
+    if (src) el.setAttribute('src', src);
+    el.removeAttribute('data-srcset');
+    el.removeAttribute('data-src');
+  });
+}
+if (document.readyState === 'complete') loadDeferred();
+else addEventListener('load', loadDeferred);
+still.addEventListener('change', loadDeferred);

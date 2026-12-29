@@ -1,8 +1,8 @@
 ---
-import { Image } from 'astro:assets';
 import '../styles/media.css';
 import { t } from '../i18n/ui';
 import type { SiteData } from '../lib/site';
+import Photo from './Photo.astro';
 
 interface Props {
   site: SiteData;
@@ -29,13 +29,11 @@ const tileWidth: Record<string, number> = { a: 1200, b: 1000, e: 1000, '': 600 }
           const tile = tileClass[i] ?? '';
           return (
             <figure class:list={[tile, 'rv']}>
-              <Image
+              <Photo
                 src={photo.image}
                 alt={photo.alt}
                 width={tileWidth[tile]}
                 densities={[1, 2]}
-                loading="lazy"
-                decoding="async"
               />
               <figcaption>{photo.caption}</figcaption>
             </figure>

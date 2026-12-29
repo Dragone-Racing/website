@@ -1,9 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import '../styles/hero.css';
 import { loc, t } from '../i18n/ui';
 import type { Honour } from '../lib/races';
 import type { SiteData } from '../lib/site';
+import Photo from './Photo.astro';
 import ReelDialog from './ReelDialog.astro';
 
 interface Props {
@@ -33,15 +33,17 @@ const ticker = site.ticker.map(tickerItem);
   {
     // The photos are wide and cover a screen of any shape: on a phone the visible part is
     // the photo's full height, so the file is chosen by height (245vh ≈ height × aspect ratio).
+    // Slides 2 and 3 show after 5 and 11 seconds, so they wait for the page to load.
     site.heroSlides.map((slide, i) => (
-      <Image
+      <Photo
         class={`sl s${i + 1}`}
         src={slide.image}
         alt={slide.alt}
         widths={[1400, 2048, 2400, 3000]}
         sizes="max(100vw, 245vh)"
-        loading={i === 0 ? 'eager' : 'lazy'}
+        loading="eager"
         fetchpriority={i === 0 ? 'high' : undefined}
+        deferred={i > 0}
       />
     ))
   }

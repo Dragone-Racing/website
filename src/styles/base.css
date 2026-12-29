@@ -32,3 +32,4 @@ h1,h2,h3,p,figure{margin:0}
   html{scroll-behavior:auto}
   .js .rv{opacity:1;transform:none;transition:none}
 }
+picture{display:contents}
