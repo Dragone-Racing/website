@@ -19,8 +19,11 @@
 @media (max-width:1120px){
   .menu,.nav-r .lang,.nav-r .cta-s{display:none}
   .burger{display:grid}
-  .drawer{position:fixed;inset:0;z-index:49;background:rgba(5,6,5,.97);display:flex;flex-direction:column;justify-content:center;gap:.4rem;padding:0 var(--pad);transform:translateY(-100%);transition:transform .45s var(--fx)}
+  .drawer{position:fixed;inset:0;z-index:49;background:rgba(5,6,5,.97);display:flex;flex-direction:column;justify-content:center;gap:.4rem;padding:0 var(--pad);transform:translateY(-100%);visibility:hidden;transition:transform .45s var(--fx),visibility 0s linear .45s}
   .drawer a{font-weight:900;font-stretch:125%;font-size:clamp(2rem,8vw,3.4rem);text-transform:uppercase;letter-spacing:-.02em;padding:.35rem 0}
   .drawer a:hover{color:var(--lime)}
-  .nav.open + .drawer{transform:none}
+  .nav.open + .drawer{transform:none;visibility:visible;transition:transform .45s var(--fx)}
+  .drawer .drawer-lang{margin-top:1.4rem;font:500 .9rem/1 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--dim)}
+  .drawer .drawer-lang a{font:inherit;letter-spacing:inherit;padding:.6rem .2rem;color:var(--dim)}
+  .drawer .drawer-lang a.on{color:#fff}
 }

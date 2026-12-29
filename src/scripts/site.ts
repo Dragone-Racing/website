@@ -13,6 +13,11 @@ function setMenu(open: boolean) {
 }
 burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 document.querySelectorAll('.drawer a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !nav.classList.contains('open')) return;
+  setMenu(false);
+  burger.focus();
+});
 
 const reveal = new IntersectionObserver(
   (entries) =>

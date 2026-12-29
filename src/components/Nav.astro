@@ -48,4 +48,5 @@ const links = [
 <nav class="drawer" aria-label={t(lang, 'nav.mobileLabel')}>
   {links.map(([href, label]) => <a href={href}>{label}</a>)}
   <a href="#unisciti" style="color:var(--lime)">{t(lang, 'nav.join')}</a>
+  <LangSwitch lang={lang} class="drawer-lang" />
 </nav>
